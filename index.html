@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edjo — مساعدك الشخصي على واتساب</title>
+<meta name="description" content="Edjo مساعد شخصي على واتساب: يرد على رسايلك، يفرّغ الصوت، يفتح المتصفح، ويقضي المهمة. على جهازك.">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.1L19 9.5l-5.1 1.9L12 16.5l-1.9-5.1L5 9.5l5.1-1.9z"/><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l4 2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 19h3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M17 4l3 3M14 7l3 3"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17v.6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18.5 7H20M4 17h4M12.5 17H20"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7z"/></symbol>
+<symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 3.2c-1.4.4-2.6 1.4-3.3 2.5-.6 1-.4 2.2-.3 2.3 1 .1 2.1-.5 2.8-1.4.8-1 1-2.4.8-3.4z"/><path d="M16.8 9.4c-1.6 0-2.9.9-3.7.9-.8 0-2-.9-3.3-.9C7.2 9.4 4 11.6 4 16c0 4 2.9 7.5 4.8 7.5 1.1 0 1.9-.7 3.2-.7 1.3 0 2 .7 3.2.7 1.9 0 4.6-3.3 4.6-7.3 0-2.9-1.7-4.4-3-5.1"/></symbol>
+<symbol id="i-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M13 15h4"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3 4.5 9 12 21l7.5-12z"/><path d="M4.5 9h15"/></symbol>
+<symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M3.5 15h15"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 4 7.6"/><path d="M12 3l7 3v6c0 4-3 7-7 8.6"/></symbol>
+</svg>
+<div class="page">
+
+<header><div class="wrap nav">
+  <div class="logo"><span class="mark">E</span> Edjo</div>
+  <nav class="links"><a href="#ready">القدرات</a><a href="#download">التحميل</a><a href="#modes">الأوضاع</a><a href="#faq">أسئلة</a></nav>
+  <a href="#download" class="btn pri sm">حمّل مجانًا</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-in">
+  <div>
+    <span class="eyebrow"><span class="dot"></span> نسخة 0.5 · متجرّب على لينكس · ويندوز وماك لسه ما اتجرّبوش</span>
+    <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
+    <p class="lead">Edjo بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت.</p>
+    <div class="cta">
+      <a href="#download" class="btn pri">حمّل Edjo مجانًا <svg class="i"><use href="#i-download"/></svg></a>
+      <a href="#ready" class="btn ghost">شوف القدرات</a>
+    </div>
+    <div class="trust">
+      <span><svg class="i"><use href="#i-check"/></svg> أمر واحد للتثبيت</span>
+      <span><svg class="i"><use href="#i-check"/></svg> مفاتيح مشفّرة محليًا</span>
+      <span><svg class="i"><use href="#i-check"/></svg> بدون سيرفر ولا اشتراك</span>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="glowball"></div>
+    <div class="chipfloat cf1"><svg class="i"><use href="#i-mic"/></svg> صوت ← نص في ثواني</div>
+    <div class="chipfloat cf2"><svg class="i"><use href="#i-globe"/></svg> قارن سعر · 3 مواقع</div>
+    <div class="chipfloat cf3"><svg class="i"><use href="#i-spark"/></svg> ذاكرة 12 شخص</div>
+    <div class="phone"><div class="screen">
+      <div class="sc-top"><div class="av">E</div><div><b>Edjo</b><span>متصل</span></div></div>
+      <div class="chat">
+        <div class="bub me">فكّرني أدفع فاتورة الكهربا بكرة 9 الصبح<span class="t">10:12</span></div>
+        <div class="bub">تمام يا محمد، هفكرك بكرة 9 الصبح بالظبط.<span class="t">10:12</span></div>
+        <div class="bub me">قارن لي سعر راوتر TP-Link C6<span class="t">10:31</span></div>
+        <div class="bub">بحثت في 3 مواقع: أرخص سعر مؤكد 2,999 جنيه من أمازون (مرفق صورة السعر).<span class="t">10:31</span></div>
+        <div class="bub me">[رسالة صوتية 2:14]<span class="t">10:40</span></div>
+        <div class="bub">فرّغتها ولخصت: 3 نقط — الاجتماع الخميس، وتحتاج ترد على أحمد، ودفع الإيجار.<span class="t">10:40</span></div>
+      </div>
+    </div></div>
+  </div>
+</div></div>
+
+<div class="marq"><div class="marq-in">
+  <span><i></i><b>رد على واتساب</b></span><span><i></i>تفريغ الرسايل الصوتية</span><span><i></i><b>متصفح حقيقي</b></span>
+  <span><i></i>مقارنة أسعار</span><span><i></i><b>ذاكرة لكل شخص</b></span><span><i></i>تذكيرات ومهام</span>
+  <span><i></i><b>PDF و Excel</b></span><span><i></i>سكرين شوت</span><span><i></i><b>أوضاع رد</b></span>
+  <span><i></i><b>رد على واتساب</b></span><span><i></i>تفريغ الرسايل الصوتية</span><span><i></i><b>متصفح حقيقي</b></span>
+  <span><i></i>مقارنة أسعار</span><span><i></i><b>ذاكرة لكل شخص</b></span><span><i></i>تذكيرات ومهام</span>
+  <span><i></i><b>PDF و Excel</b></span><span><i></i>سكرين شوت</span><span><i></i><b>أوضاع رد</b></span>
+</div></div>
+
+<div class="wrap dl-wrap" id="download">
+  <div class="dl">
+    <h2>نزّل Edjo</h2>
+    <p class="sub">اختار نظامك، هتلاقي أمر واحد تنسخه في الترمينال — وهو بيعمل كل حاجة لوحده.</p>
+    <div class="os-row">
+      <div class="os on" data-os="nix"><span class="tick">✓</span>
+        <div class="ic"><svg class="i"><use href="#i-linux"/></svg><svg class="i"><use href="#i-apple"/></svg></div>
+        <b>لينكس / ماك</b><span dir="ltr" style="display:block">Ubuntu · Fedora · macOS 13+</span></div>
+      <div class="os" data-os="win"><span class="tick">✓</span>
+        <div class="ic"><svg class="i"><use href="#i-windows"/></svg></div>
+        <b>ويندوز</b><span dir="ltr" style="display:block">Windows 10 / 11 · 64-bit</span></div>
+    </div>
+    <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
+    <div class="dl-foot">
+      <span class="small muted">تحميل وتثبيت في مرة واحدة</span>
+      <button class="btn pri" id="dlbtn">تحميل <svg class="i"><use href="#i-download"/></svg></button>
+    </div>
+    <div class="how" id="how">
+      <div class="steps3">
+        <div class="stp"><div class="n">1</div><b>انسخ الأمر</b><span>زرار "نسخ" فوق، أو انسخه بإيدك.</span></div>
+        <div class="stp"><div class="n">2</div><b>الصقه في الترمينال</b><span>Terminal على لينكس/ماك · PowerShell على ويندوز.</span></div>
+        <div class="stp"><div class="n">3</div><b>سيب السكريبت يخلص</b><span>بينزّل الوكيل، يثبته، ويفتح صفحة الإعدادات لوحده.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="ready"><div class="wrap">
+  <div class="sec-head"><span class="kicker">شغال النهاردة</span>
+    <h2>قدرات متجرّبة — مش وعود</h2>
+    <p>كل اللي تحت ده موجود في النسخة اللي هتنزّلها، واتجرب فعليًا على الجهاز.</p></div>
+  <div class="grid4">
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-chat"/></svg></div><b>رد على رسايلك</b><p>يرد على الناس بأسلوبك، ويقولهم "محمد مشغول" لما تكون مشغول.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-mic"/></svg></div><b>تفريغ الصوت</b><p>رسالة صوتية طويلة تتحول نص في ثواني، بالمصري.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-globe"/></svg></div><b>متصفح حقيقي</b><p>يدخل المواقع، يقرأ الأسعار، ويبعتلك سكرين شوت للسعر.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-o"><svg class="i"><use href="#i-swap"/></svg></div><b>مقارنة أسعار</b><p>يبحث الأول، وبعدين يدخل الأرخص ويتأكد من السعر بعينه.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-spark"/></svg></div><b>ذاكرة دايمة</b><p>ملف لكل شخص: أسماء، مواعيد، تفاصيل، وتفضيلات.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-clock"/></svg></div><b>تذكيرات ومهام</b><p>"فكّرني بكرة 9" — وبيفضل شغال في الخلفية.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-r"><svg class="i"><use href="#i-doc"/></svg></div><b>ملفات</b><p>يعمل PDF و Excel، ويقرأ اللي تبعته ويلخّصه.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-sliders"/></svg></div><b>أوضاع الرد</b><p>عادي / مشغول / صامت — بأمر واحد منك.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-doc"/></svg></div><b>تنظيم ملفاتك</b><p>يرتّب التنزيلات والصور والمستندات في مجلدات.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-db"/></svg></div><b>تفريغ المساحة</b><p>يلاقي الملفات الكبيرة والمكرّرة ويقترح حذف.</p></div>
+    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><b>تحكم في الجهاز</b><p>يقفل الشاشة أو يوقف الجهاز عن بعد بأمر من واتساب.</p></div>
+  </div>
+</div></section>
+
+<section id="modes" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker">وضعين</span><h2>انت تختار هو يشتغل فين</h2><p>بيتحدد في المعالج، وتقدر تغيّره بعدين.</p></div>
+  <div class="modes">
+    <div class="mode">
+      <span class="badge ok" style="position:static;display:inline-block">متاح دلوقتي</span>
+      <h3>معزول — صندوق مقفول</h3>
+      <p class="muted small" style="margin-top:6px">الوكيل شغال في مساحة خاصة بيه، مابيلمسش ملفاتك.</p>
+      <div style="margin-top:14px">
+        <div class="li"><svg class="i"><use href="#i-check"/></svg> كل قدرات واتساب والمتصفح</div>
+        <div class="li"><svg class="i"><use href="#i-check"/></svg> مفيش وصول لملفاتك الشخصية</div>
+        <div class="li"><svg class="i"><use href="#i-check"/></svg> مفيش أوامر على النظام</div>
+      </div>
+    </div>
+    <div class="mode hot">
+      <span class="badge ok" style="position:static;display:inline-block">متاح دلوقتي</span>
+      <h3>كامل — على الجهاز</h3>
+      <p class="muted small" style="margin-top:6px">الوكيل يشتغل بصلاحياتك: ملفات، أوامر، برامج، أتمتة.</p>
+      <div style="margin-top:14px">
+        <div class="li"><svg class="i"><use href="#i-check"/></svg> تنظيم الملفات وتفريغ المساحة</div>
+        <div class="li"><svg class="i"><use href="#i-check"/></svg> قفل/تحكم في الجهاز عن بعد</div>
+      </div>
+      <div class="warnline">لما يتفتح: مجلدات مسموحة تحددها + موافقتك قبل أي حذف + سجل بكل أمر. الوضع الكامل بصلاحياتك، فأي غلطة ممكن تأثر على ملفاتك.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="req" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>محتاج إيه؟</h2></div>
+  <div class="req">
+    <div class="rq"><svg class="i"><use href="#i-linux"/></svg><b><bdi dir="ltr">Node.js 20+</bdi></b><span>السكريبت بيتأكد منه</span></div>
+    <div class="rq"><svg class="i"><use href="#i-globe"/></svg><b><bdi dir="ltr">Chrome / Chromium</bdi></b><span>للمتصفح</span></div>
+    <div class="rq"><svg class="i"><use href="#i-key"/></svg><b>مفتاح Groq</b><span dir="ltr" style="display:block">console.groq.com</span></div>
+    <div class="rq"><svg class="i"><use href="#i-db"/></svg><b>~500 ميجا</b><span>مساحة على الجهاز</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><span class="kicker" style="color:#ff9fb0">بصراحة</span><h2>حاجات لازم تعرفها قبل ما تحمّل</h2></div>
+  <div class="honest">
+    <div class="hn"><div class="ic c-o"><svg class="i"><use href="#i-bolt"/></svg></div><div><b>لازم الجهاز يفضل شغال</b><p>Edjo بيشتغل في الخلفية وتقدر تقفل الترمينال، بس بيقف لو الجهاز نفسه اتقفل أو نام. مش سيرفر على النت.</p></div></div>
+    <div class="hn"><div class="ic c-c"><svg class="i"><use href="#i-spark"/></svg></div><div><b>المفاتيح المجانية ليها حدود</b><p>حد Groq اليومي بيخلص مع الاستخدام الكتير — عشان كده بنسيب مكان لمفاتيح زيادة.</p></div></div>
+    <div class="hn"><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><div><b>مفاتيحك على جهازك</b><p>بتتخزن مشفّرة محليًا، ومابتروحش لأي سيرفر بتاعنا.</p></div></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>أسئلة</h2></div>
+  <div class="faq">
+    <div class="q"><b>محتاج رقم تاني؟</b><p>لا، تقدر تخليه على رقمك الشخصي وتراسل نفسك.</p></div>
+    <div class="q"><b>بيدفع فلوس؟</b><p>الوكيل مجاني. المفاتيح المجانية بتغطي الاستخدام العادي، ولو كتّر هتحتاج مفتاح مدفوع.</p></div>
+    <div class="q"><b>بيقدر يشتري؟</b><p>لا، مابيدفعش ومابيشتريش حاجة.</p></div>
+    <div class="q"><b>أعرف أرجّعه؟</b><p>أمر واحد <bdi dir="ltr">edjo uninstall</bdi> بيمسح كل حاجة.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot-in">
+  <div class="logo" style="font-size:16px"><span class="mark" style="width:30px;height:30px;font-size:14px">E</span> Edjo</div>
+  <span>صفحة تصميم مبدئية — v1 · github.com/koookee778-code/edjo-releases</span>
+</div></footer>
+</div>
+<script>
+const cmds={nix:'curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash',
+            win:'powershell -c "irm https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.ps1 | iex"'};
+document.querySelectorAll('.os').forEach(el=>el.onclick=()=>{
+  document.querySelectorAll('.os').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('cmdtext').textContent=cmds[el.dataset.os];
+});
+document.getElementById('dlbtn').onclick=()=>document.getElementById('how').classList.add('on');
+document.querySelector('.cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmdtext').textContent)};
+</script>
+</body></html>
