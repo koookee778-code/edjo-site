@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edjo — لوحة التحكم</title>
+<title>إدجو — لوحة التحكم</title>
 <link rel="stylesheet" href="dashboard.css">
 <style>
 .view[hidden]{display:none}
@@ -73,7 +73,7 @@ main{min-height:calc(100vh - 52px)}
 </svg>
 <div class="shell">
   <aside class="side">
-    <div class="logo"><span class="mark">E</span> Edjo</div>
+    <div class="logo"><span class="mark">إ</span> إدجو</div>
     <div class="nv on" data-v="overview"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span> نظرة عامة</div>
     <div class="nv" data-v="conv"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span> المحادثات</div>
     <div class="nv" data-v="svc"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span> الخدمات</div>
@@ -86,7 +86,7 @@ main{min-height:calc(100vh - 52px)}
   </aside>
   <main class="main">
     <div class="top">
-      <div><h1 id="hi">Edjo</h1><p id="sub">بنقرأ حالة الوكيل…</p></div>
+      <div><h1 id="hi">إدجو</h1><p id="sub">بنقرأ حالة الوكيل…</p></div>
       <div class="row" style="gap:8px">
         <span class="pill" id="pill-state">…</span>
         <span class="pill brand" id="pill-model">—</span>
@@ -288,7 +288,7 @@ function render() {
   $('conv-body').innerHTML = st
     ? (st.conversations > 0
       ? `<p class="tiny muted">الوكيل بيقول ${st.conversations} محادثة مفتوحة. قايمة الرسايل نفسها لسه مش متاحة من الوكيل — دي حاجة محتاجة نسخة جديدة من الوكيل.</p>`
-      : '<div class="empty">مفيش محادثات لسه. أول ما تكلم Edjo على واتساب هتظهر هنا.</div>')
+      : '<div class="empty">مفيش محادثات لسه. أول ما تكلم إدجو على واتساب هتظهر هنا.</div>')
     : '<div class="empty">الوكيل واقف — شغّله عشان تشوف المحادثات.</div>';
 
   // activity
