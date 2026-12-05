@@ -58,6 +58,8 @@ main{min-height:calc(100vh - 52px)}
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17v.6"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
 <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18.5 7H20M4 17h4M12.5 17H20"/><circle cx="15.5" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
@@ -161,6 +163,41 @@ main{min-height:calc(100vh - 52px)}
     </div>
 
     <div class="view" id="v-mcp" hidden>
+      <div class="mcp-tabs">
+        <button class="mtab on" data-mtab="addons">الإضافات</button>
+        <button class="mtab" data-mtab="skills">المهارات</button>
+      </div>
+
+      <div id="mcp-addons">
+        <div class="mcp-toolbar">
+          <label class="mcp-switch"><input type="checkbox" id="mcp-list-view"><span>عرض القايمة</span></label>
+          <button class="btn sm line" id="b-mcp-manage">إدارة ↗</button>
+          <select id="mcp-filter" class="mcp-filter">
+            <option value="all">كل الإضافات</option>
+            <option value="on">شغال</option>
+            <option value="verified">متجرب وشغال</option>
+            <option value="acct">محتاج حسابك</option>
+          </select>
+          <div class="mcp-search">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="mcp-search" placeholder="ابحث في الإضافات">
+          </div>
+        </div>
+        <p class="tiny muted mcp-legend">كل كارت بيقول حالته الحقيقية: «شغال» متصل دلوقتي، «بيتصل عند أول استخدام» متسطب وشغال لكن الاتصال بيحصل وقت الحاجة، «متجرب وشغال» اتشغّل واتنادى عليه فعلًا ومش متسطب عندك، «محتاج حسابك» لازم توصل حسابك الأول.</p>
+        <div id="mcp-grid"><div class="empty">بنقرأ…</div></div>
+        <p class="tiny" id="mcp-msg" style="margin-top:10px"></p>
+      </div>
+
+      <div id="mcp-skills" hidden>
+        <div class="panel">
+          <h3>المهارات</h3>
+          <p class="tiny muted">المهارات اللي الوكيل بيعملها بنفسه من غير إضافة ولا حساب.</p>
+          <div class="mcp-cards" id="mcp-skills-grid"></div>
+          <p class="tiny muted">التاب ده لسه فاضي: مفيش قايمة مهارات بتتبعت من الوكيل للداشبورد لحد الآن، فمش بنعرض حاجة مش حقيقية.</p>
+        </div>
+      </div>
+
+      <div id="mcp-manage" hidden>
       <div class="panel">
         <h3><span>سيرفرات MCP</span><span class="row" style="gap:8px"><span class="pill" id="mcp-count">—</span><button class="btn sm line" id="b-mcp-refresh">حدّث</button></span></h3>
         <p class="tiny muted">السيرفرات دي هي اللي الوكيل بيسحب منها أدوات زيادة. القيم السرية (مفاتيح وهيدرز) مش بتتعرض هنا أبدًا.</p>
@@ -194,7 +231,7 @@ main{min-height:calc(100vh - 52px)}
         <div class="mcp-grid" id="mcp-services"><div class="empty">بنقرأ…</div></div>
       </div>
     </div>
-
+    </div>
     <div class="view" id="v-set" hidden>
       <div class="panel">
         <h3>الإعدادات المحفوظة</h3>
@@ -212,7 +249,8 @@ main{min-height:calc(100vh - 52px)}
     </div>
   </main>
 </div>
-<script src="vendor/qrcode.js"></script>
+<script src="vendor/qrcode.js">
+</script>
 <script src="channels.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -590,6 +628,7 @@ async function loadMcp() {
     $('mcp-catalog').innerHTML = '';
     $('mcp-services').innerHTML = '';
     $('mcp-count').textContent = '—';
+    MCP_DATA = null; renderMcpGrid();
     return;
   }
   const servers = d.servers || [];
@@ -597,6 +636,8 @@ async function loadMcp() {
   list.innerHTML = servers.length ? servers.map(mcpServerRow).join('') : '<div class="empty">مفيش سيرفرات متضافة لسه. ثبّت واحد من تحت أو ضيف واحد بنفسك.</div>';
   $('mcp-catalog').innerHTML = (d.catalog || []).map(mcpCatalogCard).join('') || '<div class="empty">القايمة فاضية.</div>';
   $('mcp-services').innerHTML = (d.services || []).map(mcpServiceCard).join('') || '<div class="empty">مفيش خدمات معرّفة.</div>';
+  MCP_DATA = d;
+  renderMcpGrid();
 }
 function mcpSay(text, bad) {
   const el = $('mcp-msg');
@@ -631,7 +672,11 @@ async function mcpAdd() {
   if (!body.name) return mcpSay('اكتب اسم للسيرفر الأول', true);
   mcpSay('بنضيف…');
   const r = await mcpPost('/api/mcp/servers', body);
-  if (!r.ok) return mcpSay(r.data.error || 'مش قادر أضيف السيرفر', true);
+  if (!r.ok) {
+    mcpSay(r.data.error || 'مش قادر أضيف السيرفر', true);
+    await loadMcp();
+    return;
+  }
   mcpSay('اتضاف. بيسحب أدواته دلوقتي…');
   await loadMcp();
 }
@@ -678,6 +723,36 @@ $('b-restart').onclick = () => service('restart');
 $('b-auto').onclick = toggleAuto;
 $('b-refresh-logs').onclick = loadLogs;
 $('b-mcp-refresh').onclick = loadMcp;
+// MCP browse wiring
+function mcpMode(list) {
+  $('mcp-grid').hidden = list;
+  $('mcp-manage').hidden = !list;
+  $('mcp-legend').hidden = list;
+  const cb = $('mcp-list-view'); if (cb) cb.checked = list;
+}
+if ($('mcp-search')) $('mcp-search').oninput = renderMcpGrid;
+if ($('mcp-filter')) $('mcp-filter').onchange = renderMcpGrid;
+if ($('mcp-list-view')) $('mcp-list-view').onchange = (e) => { mcpMode(e.target.checked); if (e.target.checked) loadMcp(); };
+if ($('b-mcp-manage')) $('b-mcp-manage').onclick = () => { mcpMode(true); loadMcp(); $('b-mcp-add') && $('b-mcp-add').scrollIntoView({block:'center'}); };
+document.querySelectorAll('.mtab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.mtab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  const sk = t.dataset.mtab === 'skills';
+  $('mcp-addons').hidden = sk;
+  $('mcp-skills').hidden = !sk;
+  $('mcp-manage').hidden = true;
+});
+document.addEventListener('click', (e) => {
+  const sec = e.target.closest('.mcp-sec-h');
+  if (sec) {
+    const g = sec.dataset.sec;
+    if (MCP_OPEN.has(g)) MCP_OPEN.delete(g); else MCP_OPEN.add(g);
+    renderMcpGrid();
+    return;
+  }
+  const go = e.target.closest('[data-mcp-gomanage]');
+  if (go) { mcpMode(true); loadMcp(); }
+});
 $('b-mcp-add').onclick = mcpAdd;
 $('m-transport').onchange = () => {
   const stdio = $('m-transport').value === 'stdio';
@@ -690,5 +765,91 @@ $('b-relink').onclick = relink;
 refresh();
 loadPairing();
 setInterval(() => { if (!document.hidden) { refresh(); loadPairing(); } }, 4000);
+// ===== MCP browse grid =====
+const MCP_GROUPS = [
+  {id:'files', title:'الملفات', icon:'i-doc'},
+  {id:'time', title:'الوقت والإنتاجية', icon:'i-clock'},
+  {id:'dev', title:'المطورين', icon:'i-bolt'},
+  {id:'mail', title:'البريد والتقويم', icon:'i-mail'},
+  {id:'web', title:'البحث والويب', icon:'i-globe'},
+  {id:'comm', title:'التواصل', icon:'i-chat'},
+];
+const MCP_META = {
+  filesystem:{g:'files', ar:'ملفات المساحة', d:'قراءة وكتابة وبحث في ملفات مساحة الوكيل.'},
+  'google-drive':{g:'files', ar:'جوجل درايف والمستندات', d:'تلاقي وتقرأ وتحفظ ملفات في درايف.'},
+  time:{g:'time', ar:'الوقت والمناطق الزمنية', d:'الوقت الحالي وأي تحويل بين المناطق.'},
+  'sequential-thinking':{g:'time', ar:'تفكير متسلسل', d:'مسودة تفكير خطوة بخطوة للمهام الطويلة.'},
+  memory:{g:'time', ar:'ذاكرة معرفية', d:'يحفظ كيانات وعلاقات بين المحادثات.'},
+  git:{g:'dev', ar:'مستودعات Git', d:'حالة وديف وسجل كوميت لريبو محلي.'},
+  everything:{g:'dev', ar:'سيرفر العرض الرسمي', d:'سيرفر MCP المرجعي: echo وموارد وأمثلة.'},
+  github:{g:'dev', ar:'جيت هاب', d:'ريبوهات وإيشوز وطلبات دمج بحسابك.'},
+  'google-gmail':{g:'mail', ar:'جيميل', d:'قراءة وبحث وإرسال من بريدك.'},
+  'google-calendar':{g:'mail', ar:'جوجل كالندر', d:'مواعيدك والوقت الفاضي عندك.'},
+  'google-all':{g:'mail', ar:'خدمات جوجل كاملة', d:'جيميل وكالندر ودرايف ويوتيوب بدخول واحد.'},
+  fetch:{g:'web', ar:'جلب صفحات الويب', d:'يحوّل أي رابط لـ markdown نضيف.'},
+  slack:{g:'comm', ar:'سلاك', d:'رسائل وقنوات فريقك.'},
+  notion:{g:'comm', ar:'نوشن', d:'صفحات وقواعد بيانات في نوشن.'},
+};
+let MCP_DATA = null;
+const MCP_OPEN = new Set(['files']);
+function mcpItems() {
+  const d = MCP_DATA || {};
+  const servers = d.servers || [];
+  const out = [];
+  (d.catalog || []).forEach(c => {
+    const srv = servers.find(s => s.name === c.id);
+    out.push({
+      id: c.id,
+      title: (MCP_META[c.id] || {}).ar || c.title,
+      desc: (MCP_META[c.id] || {}).d || c.description,
+      group: (MCP_META[c.id] || {}).g || 'dev',
+      state: srv ? (srv.connected ? 'on' : 'idle') : 'verified',
+      action: srv ? 'manage' : 'install',
+    });
+  });
+  (d.services || []).forEach(sv => {
+    out.push({
+      id: sv.id,
+      title: (MCP_META[sv.id] || {}).ar || sv.title,
+      desc: (MCP_META[sv.id] || {}).d || sv.what,
+      group: (MCP_META[sv.id] || {}).g || 'mail',
+      state: sv.connected ? 'on' : 'acct',
+      action: sv.connected ? 'manage' : 'connect',
+    });
+  });
+  return out;
+}
+function renderMcpGrid() {
+  const box = $('mcp-grid');
+  if (!box) return;
+  const q = ($('mcp-search').value || '').trim().toLowerCase();
+  const f = $('mcp-filter').value;
+  const items = mcpItems().filter(it => {
+    if (f !== 'all' && it.state !== f) return false;
+    if (!q) return true;
+    return (it.title + ' ' + it.desc + ' ' + it.id).toLowerCase().includes(q);
+  });
+  if (!items.length) { box.innerHTML = '<div class="empty">مفيش حاجة مطابقة.</div>'; return; }
+  box.innerHTML = MCP_GROUPS.map(g => {
+    const rows = items.filter(i => i.group === g.id);
+    if (!rows.length) return '';
+    const open = q || f !== 'all' ? true : MCP_OPEN.has(g.id);
+    return '<button class="mcp-sec-h" data-sec="' + g.id + '"><svg class="ic chev' + (open ? ' up' : '') + '"><use href="#i-chev"/></svg><span>' + g.title + '</span><em>' + rows.length + '</em></button>' +
+      '<div class="mcp-cards"' + (open ? '' : ' hidden') + '>' + rows.map(cardHtml).join('') + '</div>';
+  }).join('');
+}
+function cardHtml(it) {
+  const st = it.state === 'on' ? ['on', 'شغال']
+    : it.state === 'idle' ? ['idle', 'بيتصل عند أول استخدام']
+    : it.state === 'verified' ? ['ver', 'متجرب وشغال']
+    : ['acct', 'محتاج حسابك'];
+  const act = it.action === 'install' ? ' data-mcp-install="' + it.id + '"' : it.action === 'connect' ? ' data-mcp-connect="' + it.id + '"' : ' data-mcp-gomanage="1"';
+  const icon = (MCP_GROUPS.find(g => g.id === it.group) || {}).icon || 'i-plug';
+  return '<div class="mcp-card2">' +
+    '<span class="ic-tile"><svg class="ic"><use href="#' + icon + '"/></svg></span>' +
+    '<div class="c-body"><b>' + it.title + '</b><span>' + it.desc + '</span><em class="st ' + st[0] + '">' + st[1] + '</em></div>' +
+    '<button class="plus"' + act + ' title="' + (it.action === 'manage' ? 'إدارة' : it.action === 'install' ? 'ثبّت' : 'وصّل حسابك') + '">+</button>' +
+    '</div>';
+}
 </script>
 </body></html>
