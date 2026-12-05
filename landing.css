@@ -112,6 +112,9 @@ h1.big em{font-style:normal;background:linear-gradient(100deg,#a78bfa,#60a5fa 45
 .grp.mut{color:var(--muted2);margin-top:26px}
 .macnote{display:none;margin-top:11px;font-size:12.5px;line-height:1.8;color:#f6c76a;background:rgba(246,199,106,.08);border:1px solid rgba(246,199,106,.28);border-radius:12px;padding:10px 13px}
 .macnote.show{display:block}
+.macgate{display:none;margin-top:10px;font-size:13px;line-height:1.8;color:#ffdca8;background:rgba(246,199,106,.10);border:1px solid rgba(246,199,106,.34);border-radius:12px;padding:10px 13px}
+.macgate.show{display:block}
+.macgate b{color:#fff}
 .macnote b{color:#ffdca8}
 .term{margin-top:15px;background:#04050c;border:1px solid var(--line);border-radius:16px;padding:16px 18px;direction:ltr;text-align:left;
   font-family:'DejaVu Sans Mono',monospace;font-size:12.5px;color:#c9d1ff;position:relative;white-space:nowrap;overflow-x:auto}
