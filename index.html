@@ -97,7 +97,7 @@
 <div class="wrap dl-wrap" id="download">
   <div class="dl">
     <h2>نزّل إدجو</h2>
-    <p class="sub">اختار نظامك، هتلاقي أمر واحد تنسخه في الترمينال — وهو بيعمل كل حاجة لوحده.</p>
+    <p class="sub">اختار نظامك، ونزّل ملف واحد بدوس عليه — أو استخدم الأمر بسطر واحد لو بتحب التيرمنال.</p>
     <div class="os-row">
       <div class="os on" data-os="nix"><span class="tick">✓</span>
         <div class="ic"><svg class="i"><use href="#i-linux"/></svg></div>
@@ -226,7 +226,7 @@ const cmds={nix:'curl -fsSL '+BASE+'/install.sh | bash',
             mac:'curl -fsSL '+BASE+'/install.sh | bash',
             win:'powershell -c "irm '+BASE+'/install.ps1 | iex"'};
 const perOs={
-  nix:{file:null,label:'',note:'',termlabel:'الأمر اللي هتنسخه في التيرمنال',warn:false},
+  nix:{file:BASE+'/Edjo-Setup-1.0.5-linux.run',label:'نزّل إدجو للينكس — ملف واحد، دوس عليه',note:'فيه Node جوّاه، مش محتاج تثبيت حاجة.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:false},
   win:{file:BASE+'/Edjo-Setup-1.0.5.exe',label:'نزّل إدجو لويندوز — ملف واحد، دوس عليه',note:'مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:true},
   mac:{file:null,label:'',note:'',termlabel:'الأمر اللي هتنسخه في التيرمنال',warn:false}
 };
