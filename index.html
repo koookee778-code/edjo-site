@@ -34,7 +34,8 @@
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7z"/></symbol>
 <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 3.2c-1.4.4-2.6 1.4-3.3 2.5-.6 1-.4 2.2-.3 2.3 1 .1 2.1-.5 2.8-1.4.8-1 1-2.4.8-3.4z"/><path d="M16.8 9.4c-1.6 0-2.9.9-3.7.9-.8 0-2-.9-3.3-.9C7.2 9.4 4 11.6 4 16c0 4 2.9 7.5 4.8 7.5 1.1 0 1.9-.7 3.2-.7 1.3 0 2 .7 3.2.7 1.9 0 4.6-3.3 4.6-7.3 0-2.9-1.7-4.4-3-5.1"/></symbol>
-<symbol id="i-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M13 15h4"/></symbol>
+<symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20M9.5 19l.5-3h4l.5 3"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M13 15h4"/></symbol>
 <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3 4.5 9 12 21l7.5-12z"/><path d="M4.5 9h15"/></symbol>
 <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M3.5 15h15"/></symbol>
 <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
@@ -51,16 +52,16 @@
 
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <span class="eyebrow"><span class="dot"></span> نسخة 0.5 · متجرّب على لينكس · ويندوز وماك لسه ما اتجرّبوش</span>
+    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.1 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
     <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
-    <p class="lead">Edjo بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت.</p>
+    <p class="lead">Edjo بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت. تحت في الصفحة مكتوب بالظبط إيه اللي اتجرّب فعليًا وإيه اللي لسه.</p>
     <div class="cta">
       <a href="#download" class="btn pri">حمّل Edjo مجانًا <svg class="i"><use href="#i-download"/></svg></a>
       <a href="#ready" class="btn ghost">شوف القدرات</a>
     </div>
     <div class="trust">
       <span><svg class="i"><use href="#i-check"/></svg> أمر واحد للتثبيت</span>
-      <span><svg class="i"><use href="#i-check"/></svg> مفاتيح مشفّرة محليًا</span>
+      <span><svg class="i"><use href="#i-check"/></svg> مفاتيحك على جهازك بس</span>
       <span><svg class="i"><use href="#i-check"/></svg> بدون سيرفر ولا اشتراك</span>
     </div>
   </div>
@@ -83,6 +84,7 @@
   </div>
 </div></div>
 
+<p class="mocknote">الشات اللي فوق ده مثال توضيحي لشكل المحادثة، مش تسجيل حقيقي.</p>
 <div class="marq"><div class="marq-in">
   <span><i></i><b>رد على واتساب</b></span><span><i></i>تفريغ الرسايل الصوتية</span><span><i></i><b>متصفح حقيقي</b></span>
   <span><i></i>مقارنة أسعار</span><span><i></i><b>ذاكرة لكل شخص</b></span><span><i></i>تذكيرات ومهام</span>
@@ -98,13 +100,17 @@
     <p class="sub">اختار نظامك، هتلاقي أمر واحد تنسخه في الترمينال — وهو بيعمل كل حاجة لوحده.</p>
     <div class="os-row">
       <div class="os on" data-os="nix"><span class="tick">✓</span>
-        <div class="ic"><svg class="i"><use href="#i-linux"/></svg><svg class="i"><use href="#i-apple"/></svg></div>
-        <b>لينكس / ماك</b><span dir="ltr" style="display:block">Ubuntu · Fedora · macOS 13+</span></div>
+        <div class="ic"><svg class="i"><use href="#i-linux"/></svg></div>
+        <b>لينكس</b><span dir="ltr" style="display:block">Ubuntu · Debian · Fedora</span></div>
       <div class="os" data-os="win"><span class="tick">✓</span>
         <div class="ic"><svg class="i"><use href="#i-windows"/></svg></div>
         <b>ويندوز</b><span dir="ltr" style="display:block">Windows 10 / 11 · 64-bit</span></div>
+      <div class="os" data-os="mac"><span class="tick">✓</span><span class="osbadge">غير مختبر - محدش جرّبه</span>
+        <div class="ic"><svg class="i"><use href="#i-mac"/></svg></div>
+        <b>ماك</b><span dir="ltr" style="display:block">macOS 13+ · Apple Silicon / Intel</span></div>
     </div>
     <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
+    <div class="macnote" id="macnote"><b>نسخة ماك:</b> اتبنت واتنزلت فعلاً في صفحة التحميل، بس محدش جرّبها على جهاز ماك حقيقي لسه. يعني ممكن تشتغل تمام، وممكن تلاقي مشاكل. لو جرّبتها ووقفت في نص الطريق، ابعتلنا آخر رسالة ظهرت في الترمينال.</div>
     <div class="dl-foot">
       <span class="small muted">تحميل وتثبيت في مرة واحدة</span>
       <button class="btn pri" id="dlbtn">تحميل <svg class="i"><use href="#i-download"/></svg></button>
@@ -112,7 +118,7 @@
     <div class="how" id="how">
       <div class="steps3">
         <div class="stp"><div class="n">1</div><b>انسخ الأمر</b><span>زرار "نسخ" فوق، أو انسخه بإيدك.</span></div>
-        <div class="stp"><div class="n">2</div><b>الصقه في الترمينال</b><span>Terminal على لينكس/ماك · PowerShell على ويندوز.</span></div>
+        <div class="stp"><div class="n">2</div><b>الصقه في الترمينال</b><span>Terminal على لينكس وماك · PowerShell على ويندوز.</span></div>
         <div class="stp"><div class="n">3</div><b>سيب السكريبت يخلص</b><span>بينزّل الوكيل، يثبته، ويفتح صفحة الإعدادات لوحده.</span></div>
       </div>
     </div>
@@ -121,20 +127,30 @@
 
 <section id="ready"><div class="wrap">
   <div class="sec-head"><span class="kicker">شغال النهاردة</span>
-    <h2>قدرات متجرّبة — مش وعود</h2>
-    <p>كل اللي تحت ده موجود في النسخة اللي هتنزّلها، واتجرب فعليًا على الجهاز.</p></div>
+    <h2>قدرات في النسخة — وكل واحدة مكتوب حالتها</h2>
+    <p>مفيش وعد من غير دليل. الكروت اللي مكتوب عليها "متجرّب" اتجرّبت فعليًا هنا على لينكس. اللي مكتوب عليها "لسه متجربش" الكود بتاعها موجود وشغال، بس محدش جرّبها على جهاز حقيقي برقم واتساب حقيقي.</p></div>
+
+  <h3 class="grp">متجرّب على جهاز حقيقي</h3>
+  <div class="grid4" style="grid-template-columns:repeat(3,1fr)">
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-v"><svg class="i"><use href="#i-doc"/></svg></div><b>تنظيم ملفاتك</b><p>يرتّب التنزيلات والصور والمستندات في مجلدات. 11 اختبار ناجح، ومابيحذفش حاجة من غير موافقتك.</p></div>
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-c"><svg class="i"><use href="#i-db"/></svg></div><b>تفريغ المساحة</b><p>يلاقي أكبر الملفات والمكرّر ويوريك تقرير — مش بيمسح لوحده.</p></div>
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><b>قفل الجهاز</b><p>يقفل الشاشة بأمر منك، وبيتأكد منك قبلها.</p></div>
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-v"><svg class="i"><use href="#i-bolt"/></svg></div><b>شغال في الخلفية</b><p>أوامر <bdi dir="ltr">edjo start / stop / restart / status</bdi> — اتجربت على لينكس، وتقدر تقفل الترمينال وهو فاضل شغال.</p></div>
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-o"><svg class="i"><use href="#i-check"/></svg></div><b>موافقة قبل أي شراء</b><p>أي عملية دفع لازم موافقتك على المبلغ النهائي بالظبط، صالحة مرة واحدة وبوقت انتهاء، وكل حاجة بتتسجل في دفتر. 7 اختبارات ناجحة — والدفع الحقيقي نفسه لسه متجربش.</p></div>
+    <div class="cap"><span class="badge ok">متجرّب</span><div class="ic c-c"><svg class="i"><use href="#i-swap"/></svg></div><b>تحديث النسخة</b><p><bdi dir="ltr">edjo update</bdi> بينزّل النسخة الجديدة، بيتأكد من الـchecksum، وبيرجع عن التحديث لو الملف مش سليم — من غير ما يلمس بياناتك.</p></div>
+  </div>
+
+  <h3 class="grp mut">موجود في النسخة — لسه متجربش على جهاز حقيقي</h3>
   <div class="grid4">
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-chat"/></svg></div><b>رد على رسايلك</b><p>يرد على الناس بأسلوبك، ويقولهم "محمد مشغول" لما تكون مشغول.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-mic"/></svg></div><b>تفريغ الصوت</b><p>رسالة صوتية طويلة تتحول نص في ثواني، بالمصري.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-globe"/></svg></div><b>متصفح حقيقي</b><p>يدخل المواقع، يقرأ الأسعار، ويبعتلك سكرين شوت للسعر.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-o"><svg class="i"><use href="#i-swap"/></svg></div><b>مقارنة أسعار</b><p>يبحث الأول، وبعدين يدخل الأرخص ويتأكد من السعر بعينه.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-spark"/></svg></div><b>ذاكرة دايمة</b><p>ملف لكل شخص: أسماء، مواعيد، تفاصيل، وتفضيلات.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-clock"/></svg></div><b>تذكيرات ومهام</b><p>"فكّرني بكرة 9" — وبيفضل شغال في الخلفية.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-r"><svg class="i"><use href="#i-doc"/></svg></div><b>ملفات</b><p>يعمل PDF و Excel، ويقرأ اللي تبعته ويلخّصه.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-sliders"/></svg></div><b>أوضاع الرد</b><p>عادي / مشغول / صامت — بأمر واحد منك.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-v"><svg class="i"><use href="#i-doc"/></svg></div><b>تنظيم ملفاتك</b><p>يرتّب التنزيلات والصور والمستندات في مجلدات.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-c"><svg class="i"><use href="#i-db"/></svg></div><b>تفريغ المساحة</b><p>يلاقي الملفات الكبيرة والمكرّرة ويقترح حذف.</p></div>
-    <div class="cap"><span class="badge ok">جاهز</span><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><b>تحكم في الجهاز</b><p>يقفل الشاشة أو يوقف الجهاز عن بعد بأمر من واتساب.</p></div>
+    <div class="cap"><span class="badge soon">متجرّب جزئيًا</span><div class="ic c-o"><svg class="i"><use href="#i-key"/></svg></div><b>خزنة البطاقة</b><p>المحرك اتجرب: تشفير (scrypt + AES-256-GCM)، تحقق من رقم الكارت، وشطب الأرقام من اللوجز — 9 اختبارات. الوكيل بيشوف آخر 4 أرقام بس. إضافة كارت من الشات على جهاز حقيقي لسه متجربتش، ومش "آمن تمامًا" — أي حاجة على جهازك ليها مخاطرها.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-v"><svg class="i"><use href="#i-chat"/></svg></div><b>رد على رسايلك</b><p>يرد على واتساب بأسلوبك. محتاج تربطه برقمك بكود، والربط الحقيقي برقم حقيقي لسه متجربش.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-c"><svg class="i"><use href="#i-mic"/></svg></div><b>تفريغ الصوت</b><p>رسالة صوتية تتحول نص. محتاج مفتاح لخدمة تفريغ، والنتيجة على تسجيلات حقيقية لسه متجربتش.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-g"><svg class="i"><use href="#i-globe"/></svg></div><b>متصفح حقيقي</b><p>يدخل المواقع ويقرأ الأسعار ويصوّرلك الشاشة. الكود موجود، والمواقع الحقيقية لسه متجربتش.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-o"><svg class="i"><use href="#i-swap"/></svg></div><b>مقارنة أسعار</b><p>يبحث ويدخل الأرخص ويتأكد من السعر. لسه متجربش على متجر حقيقي.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-v"><svg class="i"><use href="#i-spark"/></svg></div><b>ذاكرة دايمة</b><p>ملف لكل شخص: أسماء، مواعيد، تفاصيل. النظام موجود، والاستخدام الطويل عليه لسه متجربش.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-c"><svg class="i"><use href="#i-clock"/></svg></div><b>تذكيرات ومهام</b><p>"فكّرني بكرة 9" — الجدولة موجودة في الكود، والتذكير في معاده على جهاز شغال لسه متجربش.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-r"><svg class="i"><use href="#i-doc"/></svg></div><b>ملفات</b><p>يعمل PDF و Excel ويقرأ اللي تبعته. لسه متجربش على ملفات حقيقية.</p></div>
+    <div class="cap"><span class="badge soon">لسه متجربش</span><div class="ic c-g"><svg class="i"><use href="#i-sliders"/></svg></div><b>أوضاع الرد</b><p>عادي / مشغول / صامت — الإعداد موجود، والتبديل من الشات لسه متجربش.</p></div>
   </div>
 </div></section>
 
@@ -170,7 +186,7 @@
     <div class="rq"><svg class="i"><use href="#i-linux"/></svg><b><bdi dir="ltr">Node.js 20+</bdi></b><span>السكريبت بيتأكد منه</span></div>
     <div class="rq"><svg class="i"><use href="#i-globe"/></svg><b><bdi dir="ltr">Chrome / Chromium</bdi></b><span>للمتصفح</span></div>
     <div class="rq"><svg class="i"><use href="#i-key"/></svg><b>مفتاح Groq</b><span dir="ltr" style="display:block">console.groq.com</span></div>
-    <div class="rq"><svg class="i"><use href="#i-db"/></svg><b>~500 ميجا</b><span>مساحة على الجهاز</span></div>
+    <div class="rq"><svg class="i"><use href="#i-db"/></svg><b>~150 ميجا</b><span>مساحة على الجهاز</span></div>
   </div>
 </div></section>
 
@@ -179,7 +195,7 @@
   <div class="honest">
     <div class="hn"><div class="ic c-o"><svg class="i"><use href="#i-bolt"/></svg></div><div><b>لازم الجهاز يفضل شغال</b><p>Edjo بيشتغل في الخلفية وتقدر تقفل الترمينال، بس بيقف لو الجهاز نفسه اتقفل أو نام. مش سيرفر على النت.</p></div></div>
     <div class="hn"><div class="ic c-c"><svg class="i"><use href="#i-spark"/></svg></div><div><b>المفاتيح المجانية ليها حدود</b><p>حد Groq اليومي بيخلص مع الاستخدام الكتير — عشان كده بنسيب مكان لمفاتيح زيادة.</p></div></div>
-    <div class="hn"><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><div><b>مفاتيحك على جهازك</b><p>بتتخزن مشفّرة محليًا، ومابتروحش لأي سيرفر بتاعنا.</p></div></div>
+    <div class="hn"><div class="ic c-g"><svg class="i"><use href="#i-lock"/></svg></div><div><b>مفاتيحك على جهازك</b><p>بتتخزن في ملف على جهازك، ومابتروحش لأي سيرفر بتاعنا. ملف المفاتيح نفسه مش مشفّر — مقفول بصلاحيات المستخدم بتاعك بس (0600)، وأي حد يقدر يقرا ملفات جهازك يقدر يقراه. كروت الدفع بس هي اللي متشفّرة.</p></div></div>
   </div>
 </div></section>
 
@@ -195,16 +211,18 @@
 
 <footer><div class="wrap foot-in">
   <div class="logo" style="font-size:16px"><span class="mark" style="width:30px;height:30px;font-size:14px">E</span> Edjo</div>
-  <span>صفحة تصميم مبدئية — v1 · github.com/koookee778-code/edjo-releases</span>
+  <span>Edjo · نسخة 1.0.1 · github.com/koookee778-code/edjo-releases</span>
 </div></footer>
 </div>
 <script>
 const cmds={nix:'curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash',
+            mac:'curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash',
             win:'powershell -c "irm https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.ps1 | iex"'};
 document.querySelectorAll('.os').forEach(el=>el.onclick=()=>{
   document.querySelectorAll('.os').forEach(o=>o.classList.remove('on'));
   el.classList.add('on');
   document.getElementById('cmdtext').textContent=cmds[el.dataset.os];
+  document.getElementById('macnote').classList.toggle('show', el.dataset.os==='mac');
 });
 document.getElementById('dlbtn').onclick=()=>document.getElementById('how').classList.add('on');
 document.querySelector('.cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmdtext').textContent)};
