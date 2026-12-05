@@ -38,3 +38,25 @@ body{background:#f5f6fb}
 .seg div.on{background:#fff;color:var(--ink);box-shadow:0 3px 9px rgba(20,25,60,.08)}
 .kpi .sub{font-size:11.5px;color:var(--green);margin-top:2px;font-weight:600}
 .shell{min-height:auto}
+
+
+/* layout guards: content must never push the page sideways or get clipped */
+html,body{max-width:100%;overflow-x:hidden}
+.shell{grid-template-columns:236px minmax(0,1fr)}
+.main{min-width:0;width:100%;max-width:1120px}
+.grid2>*,.kpis>*,.svc>*,.panel{min-width:0}
+.log .m{min-width:0;flex:1}
+.log .m b,.log .m span{overflow-wrap:anywhere;word-break:break-word}
+.set-table td,.set-table th{overflow-wrap:anywhere}
+@media (max-width:1080px){
+  .shell{grid-template-columns:196px minmax(0,1fr)}
+  .main{padding:20px 18px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;overflow-x:auto;border-inline-start:none;border-bottom:1px solid var(--line)}
+  .side .st{display:none}
+  .kpis,.svc{grid-template-columns:minmax(0,1fr)}
+}
