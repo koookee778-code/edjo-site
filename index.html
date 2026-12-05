@@ -52,7 +52,7 @@
 
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.1 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
+    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.5 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
     <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
     <p class="lead">Edjo بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت. تحت في الصفحة مكتوب بالظبط إيه اللي اتجرّب فعليًا وإيه اللي لسه.</p>
     <div class="cta">
@@ -111,6 +111,15 @@
     </div>
     <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
     <div class="macnote" id="macnote"><b>نسخة ماك:</b> اتبنت واتنزلت فعلاً في صفحة التحميل، بس محدش جرّبها على جهاز ماك حقيقي لسه. يعني ممكن تشتغل تمام، وممكن تلاقي مشاكل. لو جرّبتها ووقفت في نص الطريق، ابعتلنا آخر رسالة ظهرت في الترمينال.</div>
+    <div class="exenote" id="exenote">
+      <div class="exe-h"><b>مش عايز تيرمنال؟</b><span class="exe-tag">ويندوز 10 / 11 · 64-بت</span></div>
+      <p>نزّل <bdi dir="ltr">Edjo-Setup-1.0.5.exe</bdi> ودوس عليه مرتين. بيفك نفسه، بينسخ إدجو على <bdi dir="ltr">%LOCALAPPDATA%\Edjo</bdi>، ويشغّله ويفتح صفحة الإعداد. مش محتاج تثبّت Node ولا تفتح تيرمنال.</p>
+      <div class="exe-row">
+        <a class="btn pri sm" href="https://github.com/koookee778-code/edjo-releases/releases/latest/download/Edjo-Setup-1.0.5.exe">نزّل الملف <svg class="i"><use href="#i-download"/></svg></a>
+        <div class="term exe-term"><button class="cp" id="execp">نسخ</button><span class="cm" id="execmd">powershell -c "irm https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.ps1 | iex"</span></div>
+      </div>
+      <p class="exe-warn"><b>بصراحة عن الملف ده:</b> <b>ما اتشغّلش على ويندوز ولا مرة</b>. اللي اتأكدنا منه إنه سليم وبيتفك (10,475 ملف جوّاه، وفيهم <bdi dir="ltr">node.exe</bdi>)، وإن البصمة بتاعته في <bdi dir="ltr">SHA256SUMS</bdi>. جرّبناه على Wine وما اشتغلش، فالتجربة الحقيقية الوحيدة إنك تشغّله مرة على ويندوز. لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\Edjo</bdi> بتتغيّر، وأمر PowerShell اللي جنبه شغال ومتجرّب.</p>
+    </div>
     <div class="dl-foot">
       <span class="small muted">تحميل وتثبيت في مرة واحدة</span>
       <button class="btn pri" id="dlbtn">تحميل <svg class="i"><use href="#i-download"/></svg></button>
@@ -211,7 +220,7 @@
 
 <footer><div class="wrap foot-in">
   <div class="logo" style="font-size:16px"><span class="mark" style="width:30px;height:30px;font-size:14px">E</span> Edjo</div>
-  <span>Edjo · نسخة 1.0.1 · github.com/koookee778-code/edjo-releases</span>
+  <span>Edjo · نسخة 1.0.5 · github.com/koookee778-code/edjo-releases</span>
 </div></footer>
 </div>
 <script>
@@ -226,5 +235,7 @@ document.querySelectorAll('.os').forEach(el=>el.onclick=()=>{
 });
 document.getElementById('dlbtn').onclick=()=>document.getElementById('how').classList.add('on');
 document.querySelector('.cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmdtext').textContent)};
+const execp=document.getElementById('execp');
+if(execp)execp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('execmd').textContent)};
 </script>
 </body></html>
