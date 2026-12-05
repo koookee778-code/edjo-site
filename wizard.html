@@ -44,9 +44,9 @@
 <div class="app">
   <div class="wtop">
     <div class="logo"><span class="mark">E</span> Edjo</div>
-    <span class="cnt" id="cnt">خطوة 1 من 8</span>
+    <span class="cnt" id="cnt">خطوة 1 من 9</span>
   </div>
-  <div class="bar"><i id="prog" style="width:16%"></i></div>
+  <div class="bar"><i id="prog" style="width:11%"></i></div>
 
   <!-- 1 -->
   <section class="step on" id="s1">
@@ -54,7 +54,7 @@
       <div class="hero3d"><div class="rl"></div><div class="orb2"></div></div>
       <div style="text-align:center">
         <h2 style="font-size:23px">أهلاً بيك في Edjo </h2>
-        <p class="muted" style="font-size:13.5px;margin-top:8px">التثبيت خلص. باقي 7 خطوات صغيرة (حوالي 5 دقايق) ويبقى الوكيل شغال على جهازك.</p>
+        <p class="muted" style="font-size:13.5px;margin-top:8px">التثبيت خلص. باقي 8 خطوات صغيرة (حوالي 5 دقايق) ويبقى الوكيل شغال على جهازك.</p>
       </div>
       <div class="fo" style="margin-top:18px">
         <div class="chk"><div class="c">✓</div><b>مفاتيحك بتتخزن مشفّرة</b><span>على جهازك بس</span></div>
@@ -66,38 +66,110 @@
     </div>
   </section>
 
-  <!-- 2 -->
+  <!-- 2 : channel -->
+  <section class="step" id="s2">
+    <div class="card w">
+      <div class="hd"><div class="ic" style="background:#e8f8f0"><svg class="i"><use href="#i-link"/></svg></div>
+        <div><h2>هتكلم Edjo منين؟</h2><p>اختار القناة اللي هتشغّل عليها الوكيل.</p></div></div>
+
+      <div id="ch-list"></div>
+
+      <div id="tg-fields" style="display:none;margin-top:14px">
+        <div class="field"><label>توكن البوت من BotFather</label>
+          <div class="inp" style="direction:ltr"><input id="tg-token" dir="ltr" placeholder="123456789:AA..." autocomplete="off"></div></div>
+        <p class="hint" id="tg-hint">افتح <bdi dir="ltr">@BotFather</bdi> في تليجرام، ابعت <bdi dir="ltr">/newbot</bdi>، وانسخ التوكن هنا. بعد ما تحفظ، ابعت للبوت <bdi dir="ltr">/start</bdi> مرة واحدة.</p>
+      </div>
+
+      <div class="tgsoon" id="ch-note" style="display:none"><svg class="i"><use href="#i-warn"/></svg>
+        <div><b id="ch-note-t">محتاج بيانات القناة</b><p id="ch-note-p">كمّل الحقل اللي فوق وكمّل.</p></div></div>
+
+      <div class="nav2"><button class="btn ghost" onclick="go(1)">رجوع</button><button class="btn" onclick="chNext()">التالي</button></div>
+    </div>
+  </section>
+
+  <!-- 3 : number -->
   <section class="step" id="s3">
     <div class="card w">
-      <div class="hd"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><div><h2>هتشغّل Edjo على أنهي رقم؟</h2><p>ده بيحدد مين يقدر يكلمه.</p></div></div>
-      <div class="opt on" onclick="pick(this);SETUP.mode='personal';document.getElementById('ownerf').hidden=true;document.getElementById('wa-label').textContent='رقمك الشخصي اللي Edjo هيتربط بيه (بالكود الدولي)'">
-        <div class="rad"></div>
-        <div><b>رقمك الشخصي <span class="tag g">الأسهل</span></b>
-          <p>Edjo بيتربط برقمك الشخصي بكود الربط (pairing code) زي ما بتربط جهاز تاني، وبتراسل نفسك وهو يرد. مفيش حد تاني بيوصل له.</p>
-          <div class="det"><span><svg class="i"><use href="#i-check"/></svg> كل حاجة بينك وبينه، محدش يشوفها</span>
-          <span><svg class="i"><use href="#i-check"/></svg> مابيردش على أي رقم تاني خالص</span>
-          <span><svg class="i"><use href="#i-check"/></svg> مش محتاج شريحة زيادة ولا إعدادات</span></div>
-        </div>
-      </div>
-      <div class="opt" onclick="pick(this);SETUP.mode='dedicated';document.getElementById('ownerf').hidden=false;document.getElementById('wa-label').textContent='رقم الوكيل الخاص (اللي هيتربط بالكود، غير رقمك)'">
+      <div class="hd"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><div><h2>هتشغّل Edjo على أنهي رقم؟</h2><p>اختار واحد من الاتنين.</p></div></div>
+
+      <div class="opt" data-num="dedicated" onclick="pickNum(this)">
         <div class="rad"></div>
         <div><b>رقم مخصص للوكيل <span class="tag">سكرتير</span></b>
-          <p>للوكيل رقم واتساب لوحده، منفصل عن رقمك، وبيتربط بيه بكود الربط (pairing code) كأنه صاحب الرقم ده، ويتكلم بيه كأنه سكرتيرك.</p>
-          <div class="det"><span><svg class="i"><use href="#i-check"/></svg> يكلم المطاعم والمحلات ويطلب — أكل، توصيل، أي حاجة</span>
-          <span><svg class="i"><use href="#i-check"/></svg> يسأل ويستفسر ويرد على اللي يكلّمه</span>
-          <span><svg class="i"><use href="#i-check"/></svg> تتحقق من رقمك عشان تقدر تكلمه من رقمك الشخصي</span>
-          <span><svg class="i"><use href="#i-check"/></svg> ماتقلقش: مش بيبعت لحد من نفسه — بياخد موافقتك الأول</span></div>
+          <p>للوكيل رقم واتساب لوحده، منفصل عن رقمك، ويتكلم بيه كأنه سكرتيرك.</p>
+          <div class="det"><span><svg class="i"><use href="#i-check"/></svg> يكلم المطاعم والمحلات ويطلب</span>
+          <span><svg class="i"><use href="#i-check"/></svg> يرد على اللي يكلّمه</span>
+          <span><svg class="i"><use href="#i-check"/></svg> مش بيبعت لحد من نفسه — بياخد موافقتك الأول</span></div>
         </div>
       </div>
-      <div class="field"><label id="wa-label">رقمك الشخصي اللي Edjo هيتربط بيه (بالكود الدولي)</label><div class="inp"><input id="wa-phone" placeholder="+20 10 0000 0000" oninput="SETUP.phone=this.value"></div></div>
-      <div class="field" id="ownerf" hidden><label>رقمك الشخصي (اللي هتكلّمه منه)</label><div class="inp"><input id="owner-phone" placeholder="+20 10 0000 0000" oninput="SETUP.ownerPhone=this.value"></div></div>
-      <div class="note">هتختار نفس الحاجة تاني وقت الربط في الخطوة 7 — الاختيار هنا بيتحفظ لوحده.</div>
-      <div class="nav2"><button class="btn ghost" onclick="go(1)">رجوع</button><button class="btn" onclick="go(4)">التالي</button></div>
+
+      <div class="opt" data-num="personal" onclick="pickNum(this)">
+        <div class="rad"></div>
+        <div><b>رقمك الشخصي <span class="tag g">الأسهل</span></b>
+          <p>Edjo يتربط برقمك الشخصي، وبتراسل نفسك وهو يرد. مفيش حد تاني بيوصل له.</p>
+          <div class="det"><span><svg class="i"><use href="#i-check"/></svg> كل حاجة بينك وبينه</span>
+          <span><svg class="i"><use href="#i-check"/></svg> مابيردش على أي رقم تاني</span>
+          <span><svg class="i"><use href="#i-check"/></svg> مش محتاج شريحة زيادة</span></div>
+        </div>
+      </div>
+
+      <div class="field" id="ownerf" style="display:none"><label>رقمك الشخصي (اللي هتكلّمه منه)</label>
+        <div class="inp"><input id="owner-phone" inputmode="tel" placeholder="1012345678" oninput="onOwner()"></div>
+        <p class="hint" id="own-hint">اكتب رقمك من غير الكود الدولي — الكود في قايمة طريقة الربط.</p></div>
+
+      <div class="tgsoon" id="num-note" style="display:none"><svg class="i"><use href="#i-warn"/></svg>
+        <div><b>اختار رقم الأول</b><p>اختار رقم مخصص أو رقمك الشخصي عشان تكمّل.</p></div></div>
+
+      <div class="nav2"><button class="btn ghost" onclick="go(2)">رجوع</button><button class="btn" onclick="numNext()">التالي</button></div>
+    </div>
+  </section>
+
+  <!-- 4 : link method -->
+  <section class="step" id="s4">
+    <div class="card w">
+      <div class="hd"><div class="ic" style="background:#eef0ff"><svg class="i"><use href="#i-keyboard"/></svg></div><div><h2>طريقة الربط</h2><p>اختار طريقة واحدة بس.</p></div></div>
+
+      <div class="opt on" data-m="qr" onclick="pickMethod(this)">
+        <div class="rad"></div>
+        <div><b>كود QR</b><p>تصوّر الكود بكاميرا الموبايل من واتساب.</p></div>
+      </div>
+      <div class="opt" data-m="pairing" onclick="pickMethod(this)">
+        <div class="rad"></div>
+        <div><b>كود الربط برقم الهاتف</b><p>واتساب يديك كود من 8 حروف تكتبه هنا. مفيد لو الكاميرا مش متاحة.</p></div>
+      </div>
+
+      <div id="panel-qr">
+        <div class="code"><div class="lbl">كود QR</div><div class="val" style="font-size:15px;letter-spacing:2px">— — —</div>
+          <div class="exp">الكود الحقيقي بيتولّد لما تدوس "احفظ وشغّل" في الآخر — هتلاقيه في صفحة الوكيل (الداشبورد) جاهز للتصوير، وبيتجدد لوحده.</div></div>
+        <div class="phn">
+          <div class="ttl">على الموبايل: واتساب ← الإعدادات ← الأجهزة المرتبطة</div>
+          <div class="prow"><div class="pic"><svg class="i"><use href="#i-link"/></svg></div> ربط جهاز <span class="ar"><svg class="i"><use href="#i-chev"/></svg></span></div>
+        </div>
+      </div>
+
+      <div id="panel-pair" style="display:none">
+        <div class="field" style="margin-top:4px"><label id="ph-label">الرقم اللي هيتربط</label>
+          <div class="row" style="gap:8px;align-items:stretch">
+            <select id="cc" onchange="onPhone()" style="max-width:210px;padding:11px 12px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px"></select>
+            <div class="inp" style="flex:1"><input id="ph" inputmode="tel" placeholder="1012345678" oninput="onPhone()"></div>
+          </div>
+          <p class="hint" id="ph-hint">اكتب الرقم من غير الكود الدولي — الكود في القايمة اللي جنبه.</p></div>
+        <div class="code"><div class="lbl">كود الربط — واتساب هيديهولك</div><div class="val" style="font-size:15px;letter-spacing:2px">— — — —</div>
+          <div class="exp">الكود الحقيقي بيظهر بعد الحفظ</div></div>
+        <div class="phn">
+          <div class="ttl">على الموبايل: واتساب ← الإعدادات ← الأجهزة المرتبطة</div>
+          <div class="prow on"><div class="pic"><svg class="i"><use href="#i-hash"/></svg></div> الربط برقم الهاتف <span class="ar"><svg class="i"><use href="#i-chev"/></svg></span></div>
+        </div>
+      </div>
+
+      <div class="tgsoon" id="m-note" style="display:none"><svg class="i"><use href="#i-warn"/></svg>
+        <div><b>رقم مش مظبوط</b><p id="m-note-t">اكتب رقم صحيح بالكود الدولي عشان تكمّل.</p></div></div>
+
+      <div class="nav2"><button class="btn ghost" onclick="go(3)">رجوع</button><button class="btn" onclick="methodNext()">التالي</button></div>
     </div>
   </section>
 
   <!-- 2 : run mode -->
-  <section class="step" id="s2">
+  <section class="step" id="s5">
     <div class="card w">
       <div class="hd"><div class="ic" style="background:#f3ecff"><svg class="i"><use href="#i-shield"/></svg></div><div><h2>وضع التشغيل</h2><p>ده اللي بيحدد الوكيل يقدر يوصل لإيه على جهازك.</p></div></div>
 
@@ -131,12 +203,12 @@
       </div>
 
       <p class="hint" style="margin-top:12px">تقدر تغيّر الوضع بعدين من الإعدادات، وتوسّع أو تضيّق الصلاحيات في أي وقت.</p>
-      <div class="nav2"><button class="btn ghost" onclick="go(1)">رجوع</button><button class="btn" onclick="go(3)">التالي</button></div>
+      <div class="nav2"><button class="btn ghost" onclick="go(4)">رجوع</button><button class="btn" onclick="go(6)">التالي</button></div>
     </div>
   </section>
 
   <!-- 3 -->
-  <section class="step" id="s4">
+  <section class="step" id="s6">
     <div class="card w">
       <div class="hd"><div class="ic"><svg class="i"><use href="#i-key"/></svg></div><div><h2>مفاتيح الذكاء الاصطناعي</h2><p>Groq و Google هما الأساس. تقدر تضيف مزودين تانيين ومفاتيح زيادة.</p></div></div>
 
@@ -172,12 +244,12 @@
       </div>
       <p class="hint" style="margin:6px 0 0">المفاتيح بتتبعت مرة واحدة للمزوّد نفسه عشان الاختبار، ومابتتحفظش ولا بتتسجل هنا.</p>
 
-      <div class="nav2"><button class="btn ghost" onclick="go(3)">رجوع</button><button class="btn" onclick="go(5)">التالي</button></div>
+      <div class="nav2"><button class="btn ghost" onclick="go(5)">رجوع</button><button class="btn" onclick="go(7)">التالي</button></div>
     </div>
   </section>
 
   <!-- 5 : primary model -->
-  <section class="step" id="s5">
+  <section class="step" id="s7">
     <div class="card w" style="max-width:640px">
       <div class="hd"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><h2>الموديل الأساسي</h2><p>اختار الموديل اللي Edjo يشتغل بيه. الكروت دي للمزودين اللي ضفت لهم مفتاح.</p></div></div>
       <div class="note">القوايم بتتجاب فعليًا من المزوّد بمفتاحك. اختيارك بيتحفظ في إعدادات الوكيل لما تخلّص في آخر خطوة.</div>
@@ -189,11 +261,11 @@
       </div>
       <div class="sel" id="sel">لسه ما اخترتش موديل.</div>
       <div id="fbbox" class="rnd" hidden><b style="font-family:'Noto Kufi Arabic';font-size:13px">موديل احتياطي (اختياري)</b><p class="hint" style="margin:2px 0 8px">لو الأساسي فشل، Edjo يجرّب ده. لازم يكون من نفس المزوّد.</p><select id="fbsel" onchange="STATE.fb=this.value" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;direction:ltr"></select></div>
-      <div class="nav2"><button class="btn ghost" onclick="go(4)">رجوع</button><button class="btn" onclick="go(6)">التالي</button></div>
+      <div class="nav2"><button class="btn ghost" onclick="go(6)">رجوع</button><button class="btn" onclick="go(8)">التالي</button></div>
     </div>
   </section>
   <!-- 6 : google -->
-  <section class="step" id="s6">
+  <section class="step" id="s8">
     <div class="card w">
       <div class="hd"><div class="ic" style="background:#e7f7fd"><svg class="i"><use href="#i-mail"/></svg></div><div><h2>ربط جوجل (اختياري)</h2><p>عايز Edjo يقرأ إيميلك ويظبط تقويمك؟ محتاج مفتاح من Google Cloud.</p></div></div>
       <div class="gstep"><div class="n">1</div><div><b>اعمل مشروع جديد</b><p>افتح Google Cloud واعمل مشروع اسمه Edjo.</p><span class="lnk" dir="ltr">console.cloud.google.com/projectcreate</span></div></div>
@@ -203,56 +275,11 @@
       <div class="field"><label>Client Secret</label><div class="inp"><input value="GOCSPX-••••••••••••••••"></div></div>
       <div class="row" style="gap:10px;margin-top:4px"><button class="btn ghost sm">رفع ملف JSON</button><button class="btn ghost sm">جرّب الاتصال</button></div>
       <div class="note" style="margin-top:14px">مش عايز؟ <b>تخطّى</b> — تقدر تعملها بعدين من الإعدادات في أي وقت.</div>
-      <div class="nav2"><button class="btn ghost" onclick="go(5)">رجوع</button><button class="btn" onclick="go(7)">التالي</button></div>
+      <div class="nav2"><button class="btn ghost" onclick="go(7)">رجوع</button><button class="btn" onclick="go(9)">التالي</button></div>
     </div>
   </section>
 
-  <!-- 7 : channel -->
-  <section class="step" id="s7">
-    <div class="card w">
-      <div class="hd"><div class="ic" style="background:#e8f8f0"><svg class="i"><use href="#i-link"/></svg></div><div><h2>ربط القناة</h2><p>هتكلمه منين؟ اختار واتساب أو تليجرام — أو الاتنين.</p></div></div>
-
-      <div class="chg on" onclick="pickCh(this)">
-        <div class="rad"></div>
-        <div class="grow"><b>واتساب <span class="tag g">جاهز</span></b><p>المساعد الأساسي. بيرد ويبعت صور وملفات.</p></div>
-        <div class="mini"><svg class="i"><use href="#i-chat"/></svg></div>
-      </div>
-      <div class="chg" onclick="pickCh(this)">
-        <div class="rad"></div>
-        <div class="grow"><b>تليجرام <span class="tag soon">قريبًا</span></b><p>بوت رسمي — أسرع في الإعداد، ومابيتعلقش برقم.</p></div>
-        <div class="mini"><svg class="i"><use href="#i-send"/></svg></div>
-      </div>
-
-      <div class="panel-wa">
-        <div class="opt on" style="margin:12px 0 10px"><div class="rad"></div><div><b>رقم مخصص</b><p>هتربط الرقم اللي اخترته في الخطوة 3. <a href="#" style="color:#5b5bf6;font-weight:700">تغيير</a></p></div></div>
-        <div class="field"><label>رقم الواتساب اللي هيشغّل عليه</label>
-          <div class="inp"><span style="color:#8d93ab;direction:ltr" dir="ltr">+20</span><input value="10 1234 5678"></div>
-          <p class="hint">الرقم اللي هتشغّل عليه Edjo، مش رقمك الشخصي.</p></div>
-        <div class="code"><div class="lbl">كود الربط — اكتبه في واتساب</div><div class="val">EDJO-7K2Q</div>
-          <div class="exp">صالح 5 دقايق • 04:38</div></div>
-        <div class="phn">
-          <div class="ttl">على الموبايل: واتساب ← الإعدادات ← الأجهزة المرتبطة</div>
-          <div class="prow"><div class="pic"><svg class="i"><use href="#i-link"/></svg></div> ربط جهاز <span class="ar"><svg class="i"><use href="#i-chev"/></svg></span></div>
-          <div class="prow on"><div class="pic"><svg class="i"><use href="#i-hash"/></svg></div> الربط برقم الهاتف <span class="ar"><svg class="i"><use href="#i-chev"/></svg></span></div>
-          <div class="prow"><div class="pic"><svg class="i"><use href="#i-keyboard"/></svg></div> اكتب الكود <b style="margin-inline-start:8px;direction:ltr">EDJO-7K2Q</b><span class="ar"><svg class="i"><use href="#i-chev"/></svg></span></div>
-        </div>
-      </div>
-
-      <div class="panel-tg" style="display:none">
-        <div class="tgsoon"><svg class="i"><use href="#i-warn"/></svg> <div><b>تليجرام لسه مش مدعوم في كود Edjo</b><p>الشاشة دي جاهزة، وهتتفعّل أول ما نضيف دعم تليجرام. تقدر تكمل بواتساب دلوقتي.</p></div></div>
-        <div class="gstep" style="margin-top:14px"><div class="n">1</div><div><b>افتح @BotFather</b><p>من تليجرام، ابعتله /newbot.</p></div></div>
-        <div class="gstep"><div class="n">2</div><div><b>اختار اسم ويوزرنيم</b><p>الاسم اللي هيظهر، واليوزرنيم لازم ينتهي بـ bot.</p></div></div>
-        <div class="gstep"><div class="n">3</div><div><b>انسخ التوكن</b><p>BotFather هيديك توكن شكله 123456:AAH...</p></div></div>
-        <div class="field"><label>توكن البوت</label><div class="inp"><input value="8123456789:AAH••••••••••••••••"></div></div>
-        <div class="row" style="gap:10px"><button class="btn ghost sm">جرّب التوكن</button><button class="btn ghost sm">افتح BotFather</button></div>
-      </div>
-
-      <div class="note" style="margin-top:14px">لو الكود خلص، اضغط <b>كود جديد</b>. ولو رقمك اتغير، ارجع لخطوة الرقم.</div>
-      <div class="nav2"><button class="btn ghost" onclick="go(6)">رجوع</button><button class="btn" onclick="go(8)">التالي</button></div>
-    </div>
-  </section>
-
-<section class="step" id="s8">
+<section class="step" id="s9">
     <div class="card w">
       <div class="hero3d"><div class="rl"></div><div class="orb2" style="filter:hue-rotate(-18deg)"></div></div>
       <div style="text-align:center"><h2 style="font-size:22px">Edjo جاهز </h2>
@@ -266,12 +293,25 @@
     </div>
   </section>
 </div>
+<div id="load" class="loadwrap" hidden>
+  <div class="loadcard">
+    <div class="spin"></div>
+    <h3 id="load-t">بنجهّز Edjo…</h3>
+    <div class="lsteps">
+      <div class="lstep" id="ls1"><i></i><span>بنحفظ الإعدادات</span></div>
+      <div class="lstep" id="ls2"><i></i><span>بنعيد تشغيل الوكيل</span></div>
+      <div class="lstep" id="ls3"><i></i><span>بنشغّل الخدمة ونتأكد إنها ردّت</span></div>
+    </div>
+    <div class="lbar"><i id="lbar-fill"></i></div>
+  </div>
+</div>
+<script src="channels.js"></script>
 <script>
-const steps=8;
+const steps=9;
 function go(n){
   document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
   document.getElementById('s'+n).classList.add('on');
-  document.getElementById('cnt').textContent='خطوة '+n+' من 8';
+  document.getElementById('cnt').textContent='خطوة '+n+' من 9';
   document.getElementById('prog').style.width=(n/steps*100)+'%';
   window.scrollTo(0,0);
 }
@@ -286,7 +326,100 @@ function pick(el){el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.
 const m=(location.hash.match(/step=(\d)/)||[])[1]; if(m) go(+m);
 const PROVS={groq:{name:'Groq',c:'bg4'},google:{name:'Google Gemini',c:'bg1'}};
 const OTHERS=[['openai','OpenAI','https://platform.openai.com/api-keys'],['openrouter','OpenRouter','https://openrouter.ai/keys'],['anthropic','Anthropic','https://console.anthropic.com/settings/keys'],['mistral','Mistral','https://console.mistral.ai/api-keys'],['deepseek','DeepSeek','https://platform.deepseek.com/api_keys'],['cerebras','Cerebras','https://cloud.cerebras.ai'],['together','Together','https://api.together.ai/settings/api-keys']];
-const SETUP={mode:'personal',runMode:'isolated',phone:'',ownerPhone:''};
+const SETUP={channel:'whatsapp',mode:'',method:'qr',runMode:'isolated',phone:'',ownerPhone:''};
+// countries: [code, arabic name, dial, min national digits, max national digits]
+const CC=[['EG','مصر','+20',10,10],['SA','السعودية','+966',9,9],['AE','الإمارات','+971',9,9],['KW','الكويت','+965',8,8],['QA','قطر','+974',8,8],['BH','البحرين','+973',8,8],['OM','عمان','+968',8,8],['JO','الأردن','+962',9,9],['LB','لبنان','+961',7,8],['IQ','العراق','+964',10,10],['PS','فلسطين','+970',9,9],['SY','سوريا','+963',9,9],['YE','اليمن','+967',9,9],['SD','السودان','+249',9,9],['LY','ليبيا','+218',9,9],['TN','تونس','+216',8,8],['DZ','الجزائر','+213',9,9],['MA','المغرب','+212',9,9],['TR','تركيا','+90',10,10],['US','أمريكا/كندا','+1',10,10],['GB','بريطانيا','+44',10,10],['DE','ألمانيا','+49',10,11],['FR','فرنسا','+33',9,9],['ES','إسبانيا','+34',9,9],['IT','إيطاليا','+39',9,10],['NL','هولندا','+31',9,9],['BE','بلجيكا','+32',8,9],['SE','السويد','+46',7,9],['NO','النرويج','+47',8,8],['DK','الدنمارك','+45',8,8],['CH','سويسرا','+41',9,9],['AT','النمسا','+43',10,11],['PL','بولندا','+48',9,9],['RU','روسيا','+7',10,10],['UA','أوكرانيا','+380',9,9],['IN','الهند','+91',10,10],['PK','باكستان','+92',10,10],['BD','بنغلاديش','+880',10,10],['ID','إندونيسيا','+62',9,12],['MY','ماليزيا','+60',9,10],['SG','سنغافورة','+65',8,8],['PH','الفلبين','+63',10,10],['VN','فيتنام','+84',9,10],['TH','تايلاند','+66',9,9],['CN','الصين','+86',11,11],['JP','اليابان','+81',10,10],['KR','كوريا','+82',9,10],['BR','البرازيل','+55',10,11],['MX','المكسيك','+52',10,10],['AR','الأرجنتين','+54',10,11],['ZA','جنوب أفريقيا','+27',9,9],['NG','نيجيريا','+234',10,10],['KE','كينيا','+254',9,9],['GH','غانا','+233',9,9],['AU','أستراليا','+61',9,9],['NZ','نيوزيلندا','+64',8,10]];
+function fillCC(){const sel=document.getElementById('cc');if(!sel)return;const cur=sel.value;if(sel.options.length>1){if(cur)sel.value=cur;return}sel.innerHTML=CC.map(c=>`<option value="${c[0]}">${c[1]} ${c[2]}</option>`).join('');sel.value=cur||'EG'}
+function parsePhone(ccCode,raw){
+  const c=CC.find(x=>x[0]===ccCode)||CC[0],dial=c[2].slice(1);
+  let d=String(raw||'').replace(/\D/g,'');
+  if(d.startsWith('00'))d=d.slice(2);
+  if(d.startsWith(dial)&&d.length-dial.length>=c[3])d=d.slice(dial.length);
+  if(d.startsWith('0'))d=d.slice(1);
+  const lenOk=d.length>=c[3]&&d.length<=c[4],total=dial.length+d.length;
+  return {c,dial,d,e164:'+'+dial+d,ok:lenOk&&total<=15,empty:!d};
+}
+function phMsg(p){
+  if(p.empty)return 'اكتب الرقم.';
+  if(p.d.length<p.c[3])return 'الرقم قصير — '+p.c[1]+' بتحتاج '+p.c[3]+' رقم بعد الكود.';
+  if(p.d.length>p.c[4]||p.dial.length+p.d.length>15)return 'الرقم طويل — اتأكد من الكود الدولي.';
+  return '';
+}
+function onPhone(){
+  const p=parsePhone(document.getElementById('cc').value,document.getElementById('ph').value);
+  const h=document.getElementById('ph-hint');
+  if(p.empty){h.textContent='اكتب الرقم من غير الكود الدولي — الكود في القايمة اللي جنبه.';h.style.color='';SETUP.phone='';return}
+  if(p.ok){h.innerHTML='✓ <bdi dir="ltr">'+p.e164+'</bdi>';h.style.color='#0b7a49';SETUP.phone=p.e164;const n=document.getElementById('m-note');if(n)n.style.display='none'}
+  else{h.textContent=phMsg(p);h.style.color='#b42318';SETUP.phone=''}
+}
+function onOwner(){
+  const p=parsePhone(document.getElementById('cc').value,document.getElementById('owner-phone').value);
+  const h=document.getElementById('own-hint');
+  if(p.empty){h.textContent='اكتب رقمك من غير الكود الدولي — الكود في قايمة طريقة الربط.';h.style.color='';SETUP.ownerPhone='';return}
+  if(p.ok){h.innerHTML='✓ <bdi dir="ltr">'+p.e164+'</bdi>';h.style.color='#0b7a49';SETUP.ownerPhone=p.e164}
+  else{h.textContent=phMsg(p);h.style.color='#b42318';SETUP.ownerPhone=''}
+}
+function renderChannels(){
+  const list=document.getElementById('ch-list'); if(!list) return;
+  list.innerHTML=(window.EDJO_CHANNELS||[]).map(c=>`
+    <div class="chg ${c.id===SETUP.channel?'on':''}" data-ch="${c.id}" onclick="pickCh(this)">
+      <div class="rad"></div>
+      <div class="grow"><b>${c.name} <span class="tag ${c.ready?'g':'soon'}">${c.ready?'جاهز':'لسه مش مدعوم'}</span></b><p>${c.desc}</p></div>
+      <div class="mini"><svg class="i"><use href="#${c.icon}"/></svg></div>
+    </div>`).join('');
+}
+function pickCh(el){
+  document.querySelectorAll('.chg').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  SETUP.channel=el.dataset.ch;
+  const tg=document.getElementById('tg-fields'); if(tg) tg.style.display=SETUP.channel==='telegram'?'block':'none';
+  document.getElementById('ch-note').style.display='none';
+}
+function chNext(){
+  document.getElementById('ch-note').style.display='none';
+  if(SETUP.channel==='telegram'){
+    const v=(document.getElementById('tg-token').value||'').trim();
+    if(!/^\d{6,}:[A-Za-z0-9_-]{30,}$/.test(v)){
+      document.getElementById('ch-note-t').textContent='توكن البوت مش مظبوط';
+      document.getElementById('ch-note-p').textContent='انسخ التوكن كامل من BotFather — شكله رقم، نقطتين، وبعده حروف وأرقام.';
+      document.getElementById('ch-note').style.display='flex'; return;
+    }
+    SETUP.botToken=v; go(5); return;   // no number step and no QR/pairing step for a bot
+  }
+  go(3);
+}
+renderChannels();
+function pickNum(el){
+  document.querySelectorAll('.opt[data-num]').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  SETUP.mode=el.dataset.num;
+  document.getElementById('ownerf').style.display=SETUP.mode==='dedicated'?'block':'none';
+  document.getElementById('num-note').style.display='none';
+}
+function numNext(){
+  if(!SETUP.mode){document.getElementById('num-note').style.display='flex';return}
+  if(SETUP.mode==='dedicated'&&!SETUP.ownerPhone){document.getElementById('own-hint').textContent='اكتب رقمك صح عشان نعرف مين يكلّم الوكيل.';document.getElementById('own-hint').style.color='#b42318';return}
+  go(4);
+}
+function pickMethod(el){
+  document.querySelectorAll('.opt[data-m]').forEach(o=>o.classList.remove('on'));el.classList.add('on');
+  SETUP.method=el.dataset.m;
+  document.getElementById('panel-qr').style.display=SETUP.method==='qr'?'block':'none';
+  document.getElementById('panel-pair').style.display=SETUP.method==='pairing'?'block':'none';
+  document.getElementById('ph-label').textContent=SETUP.mode==='dedicated'?'رقم الوكيل المخصص اللي هيتربط':'رقمك الشخصي اللي هيتربط';
+  document.getElementById('m-note').style.display='none';
+  onPhone();
+}
+function methodNext(){
+  if(SETUP.method==='pairing'){
+    const p=parsePhone(document.getElementById('cc').value,document.getElementById('ph').value);
+    if(!p.ok){const n=document.getElementById('m-note');document.getElementById('m-note-t').textContent=p.empty?'اكتب الرقم اللي هيتربط.':phMsg(p);n.style.display='flex';document.getElementById('ph-hint').textContent=p.empty?'اكتب الرقم.':phMsg(p);document.getElementById('ph-hint').style.color='#b42318';return}
+    SETUP.phone=p.e164;document.getElementById('m-note').style.display='none';
+  } else { SETUP.phone=''; }
+  go(5);
+}
+// ---- loading overlay for the final save ----
+function loadStep(n,state){const el=document.getElementById('ls'+n);if(el)el.className='lstep '+(state||'')}
+function loadBar(p){document.getElementById('lbar-fill').style.width=p+'%'}
+function showLoad(){document.getElementById('load').hidden=false;loadBar(6);loadStep(1,'on');loadStep(2,'');loadStep(3,'')}
 const KEYS={}, STATE={provs:{}, picked:new Set(), random:false};   // keys live only in this page's memory
 document.getElementById('more').innerHTML=OTHERS.map(o=>`<a class="mch lnk2" href="${o[2]}" target="_blank" rel="noopener">${o[1]} ↗</a>`).join('');
 async function api(body){try{const r=await fetch('/api/models',{method:'POST',body:JSON.stringify(body)});return await r.json()}catch(e){return {ok:false,error:'شغّل سيرفر المعالج (wizard-server) عشان الاختبار يشتغل'}}}
@@ -324,19 +457,35 @@ if(demo){STATE.provs.groq={name:'Groq',c:'bg4',count:'عرض تجريبي'};STAT
 function renderSummary(){const el=document.getElementById('summary');if(!el)return;const ids=Object.keys(STATE.provs);
   const row=(ok,t,s)=>`<div class="chk"><div class="c ${ok?'':'no'}">${ok?'✓':'–'}</div><b>${t}</b><span>${s}</span></div>`;
   const n=STATE.picked.size;const pm=n?(STATE.random?'عشوائي من '+n:[...STATE.picked][0].replace('|',' / ')):'';
-  el.innerHTML=ids.map(i=>row(1,STATE.provs[i].name,(KEYS[i]||[]).length+' مفتاح')).join('')+(ids.length?'':row(0,'مزودين','مفيش'))+row(n>0,'الموديل الأساسي',n?'<bdi dir="ltr">'+pm+'</bdi>':'لسه ما اتحددش')+row(0,'جوجل وتليجرام','مش متوصلين لسه')}
-const _go=go;go=function(n){_go(n);if(n===8)renderSummary()};
+  el.innerHTML=ids.map(i=>row(1,STATE.provs[i].name,(KEYS[i]||[]).length+' مفتاح')).join('')+(ids.length?'':row(0,'مزودين','مفيش'))+row(n>0,'الموديل الأساسي',n?'<bdi dir="ltr">'+pm+'</bdi>':'لسه ما اتحددش')+row(1,'القناة',SETUP.channel==='whatsapp'?'واتساب':'تليجرام')+row(!!SETUP.mode,'الرقم',SETUP.mode?(SETUP.mode==='dedicated'?'رقم مخصص للوكيل':'رقمك الشخصي'):'لسه ما اتحددش')+row(!!SETUP.method,'طريقة الربط',SETUP.method==='pairing'?('كود الربط برقم الهاتف'+(SETUP.phone?' — <bdi dir="ltr">'+SETUP.phone+'</bdi>':'')):'كود QR')+row(0,'جوجل','اختياري — من الإعدادات بعدين')}
+const _go=go;go=function(n){_go(n);if(n===9){renderSummary();fillCC();if(SETUP.mode==='dedicated'){document.getElementById('ownerf').style.display='block';onOwner()}}};
 async function toggleAuto(el){const on=el.classList.contains('off');const r=await (await fetch('/api/service',{method:'POST',body:JSON.stringify({action:on?'autostart-on':'autostart-off'})}).catch(()=>({json:async()=>({ok:false,output:'شغّل سيرفر المعالج'})}))).json();if(r.ok){el.classList.toggle('off',!on)}document.getElementById('fin-msg').textContent=r.ok?(on?'التشغيل التلقائي اتفعّل':'التشغيل التلقائي اتقفل'):('ما اشتغلش: '+(r.output||''))}
-async function finishSetup(){const m=document.getElementById('fin-msg'),n=STATE.picked.size;if(!n){m.textContent='اختار موديل في الخطوة 5 الأول.';return}
-  const keys={},custom={};let primary=null;const sel=k=>{const [p,mod]=k.split('|');if(p.startsWith('custom:')){const c=STATE.provs[p];Object.assign(custom,{baseUrl:c.baseUrl,key:(KEYS[p]||[''])[0]});return {custom:true,model:mod}}return {provider:p,model:mod}};
+async function finishSetup(){const m=document.getElementById('fin-msg'),n=STATE.picked.size;
+  if(!n){m.textContent='اختار موديل في الخطوة 7 الأول.';return}
+  if(!SETUP.mode){m.textContent='ارجع لخطوة الرقم واختار رقم.';return}
+  if(SETUP.method==='pairing'&&!SETUP.phone){m.textContent='ارجع لخطوة طريقة الربط واكتب الرقم.';return}
+  const keys={},custom={};const sel=k=>{const [p,mod]=k.split('|');if(p.startsWith('custom:')){const c=STATE.provs[p];Object.assign(custom,{baseUrl:c.baseUrl,key:(KEYS[p]||[''])[0]});return {custom:true,model:mod}}return {provider:p,model:mod}};
   Object.keys(KEYS).filter(k=>!k.startsWith('custom:')).forEach(k=>keys[k]=KEYS[k]);
   const picks=[...STATE.picked].map(sel);
-  const body={keys,custom,random:STATE.random,primary:picks[0],pool:picks,setup:SETUP};if(STATE.fb&&picks[0]&&picks[0].provider&&!STATE.random)body.fallback={provider:picks[0].provider,model:STATE.fb};m.textContent='بنحفظ…';
-  try{const r=await (await fetch('/api/save',{method:'POST',body:JSON.stringify(body)})).json();if(!r.ok){m.textContent=r.error||'فشل الحفظ';return}
+  const body={keys,custom,random:STATE.random,primary:picks[0],pool:picks,setup:SETUP};
+  if(STATE.fb&&picks[0]&&picks[0].provider&&!STATE.random)body.fallback={provider:picks[0].provider,model:STATE.fb};
+  m.textContent='';showLoad();
+  try{
+    const r=await (await fetch('/api/save',{method:'POST',body:JSON.stringify(body)})).json();
+    if(!r.ok){document.getElementById('load').hidden=true;m.textContent=r.error||'فشل الحفظ';return}
+    loadStep(1,'done');loadBar(45);loadStep(2,'on');
     const s=await (await fetch('/api/service',{method:'POST',body:JSON.stringify({action:'restart'})})).json();
-    m.textContent=s.ok?'اتحفظ واشتغل ✓ ('+r.primary+')':'اتحفظ، بس التشغيل فشل: '+(s.output||'');
-    if(s.ok)setTimeout(()=>location.href='dashboard.html',1500)}catch(e){m.textContent='شغّل سيرفر المعالج (wizard-server) عشان الحفظ يشتغل'}}
-renderCards();
+    loadStep(2,'done');loadBar(78);loadStep(3,'on');
+    let up=false;
+    for(let i=0;i<8&&!up;i++){
+      try{const st=await (await fetch('/api/service',{method:'POST',body:JSON.stringify({action:'status'})})).json();up=!!st.ok&&/running|شغال|PID|started/i.test(st.output||'')}catch(e){}
+      if(!up)await new Promise(z=>setTimeout(z,1200));
+    }
+    loadStep(3,up?'done':'on');loadBar(up?100:92);
+    document.getElementById('load-t').textContent=up?'Edjo شغال':'اتحفظ، والتشغيل لسه بيبدأ…';
+    setTimeout(()=>{location.href='dashboard.html'},up?900:1600);
+  }catch(e){document.getElementById('load').hidden=true;m.textContent='شغّل سيرفر المعالج (wizard-server) عشان الحفظ يشتغل'}}
+renderCards();fillCC();
 const op=(location.hash.match(/open=([\w:]+)/)||[])[1];if(op)openProv(op);
 
 </script>
