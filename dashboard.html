@@ -250,8 +250,9 @@ function render() {
   svcs.push({ i: 'i-plug', c: 'bg4', n: 'الوكيل', s: running ? (reach ? 'شغال على ' + L.port : 'مش بيرد') : 'واقف', on: running && reach });
   if (L && L.config.channel) {
     const ch = L.config.channel;
-    svcs.push({ i: 'i-chat', c: 'bg3', n: ch.type === 'whatsapp' ? 'واتساب' : 'تليجرام',
-      s: (ch.numberType === 'dedicated' ? 'رقم مخصص' : 'رقمك الشخصي') + ' • ' + (ch.method === 'pairing' ? 'كود ربط' : 'QR') + (L.config.phone ? ' • +' + L.config.phone : ''), on: true });
+    const svcBits = [ch.numberType === 'dedicated' ? 'رقم مخصص' : 'رقمك الشخصي', ch.method === 'pairing' ? 'كود ربط' : 'QR'];
+    if (L.config.phone) svcBits.push('+' + L.config.phone);
+    svcs.push({ i: 'i-chat', c: 'bg3', n: ch.type === 'whatsapp' ? 'واتساب' : 'تليجرام', s: svcBits.join(' • '), on: true });
   } else {
     svcs.push({ i: 'i-chat', c: 'bg3', n: 'واتساب', s: 'مش متظبط', on: false });
   }
@@ -407,6 +408,18 @@ function actWhere(e) {
   if (d.channel === 'chat') return 'من المحادثة';
   return '';
 }
+
+function actReason(msg) {
+  const m = String(msg || '');
+  if (/rate_limit|Rate limit|tokens per day|TPD/i.test(m)) return 'وصل حد الاستخدام اليومي للموديل — جرّب بعد شوية أو ضيف مفتاح تاني';
+  if (/No API key/i.test(m)) return 'مفيش مفتاح للموديل الاحتياطي';
+  if (/invalid.*api.?key|401|Unauthorized/i.test(m)) return 'المفتاح مرفوض — اتأكد منه من الإعدادات';
+  if (/quota|insufficient/i.test(m)) return 'رصيد المفتاح خلص';
+  if (/timeout|aborted|ETIMEDOUT|ECONNRESET/i.test(m)) return 'الاتصال بالموديل وقف — جرّب تاني';
+  if (/Primary model failed/i.test(m)) return 'الموديل الأساسي فشل — بنجرّب الموديل الاحتياطي';
+  if (/not found|404/i.test(m)) return 'الموديل مش موجود عند المزود';
+  return m.length > 140 ? m.slice(0, 140) + '…' : m;
+}
 function actLabel(e) {
   switch (String(e.kind || '')) {
     case 'inbound': return 'رسالة داخلة';
@@ -425,6 +438,7 @@ function actLabel(e) {
 function actText(e) {
   const d = e.detail || {};
   const parts = [];
+  if (d.message) return actReason(d.message);
   const where = actWhere(e);
   if (where) parts.push(where);
   const n = Number(d.chars || 0);
