@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edjo — الإعدادات</title><link rel="stylesheet" href="dashboard.css"></head>
+<title>إدجو — الإعدادات</title><link rel="stylesheet" href="dashboard.css"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
@@ -37,7 +37,7 @@
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 4 7.6"/><path d="M12 3l7 3v6c0 4-3 7-7 8.6"/></symbol>
 </svg><div class="shell">
 <aside class="side">
-  <div class="logo"><span class="mark">E</span> Edjo</div>
+  <div class="logo"><span class="mark">إ</span> إدجو</div>
   <div class="nv"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span> نظرة عامة</div>
   <div class="nv"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span> المحادثات</div>
   <div class="nv"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span> الخدمات</div>
@@ -61,7 +61,7 @@
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>Groq</b><span>مفتاحين • التبديل التلقائي عند الفشل</span></div><button class="btn sm dark">إدارة</button></div>
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>Google AI</b><span>مفتاح واحد</span></div><button class="btn sm dark">إدارة</button></div>
 </div><div class="panel"><h3>الأمان وخزنة الكروت</h3>
-<div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>كروت الدفع</b><span>بتتضاف من هنا أو لما Edjo يطلب منك في الشات (مش في المعالج)</span></div><button class="btn sm dark">إضافة كارت</button></div>
+<div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>كروت الدفع</b><span>بتتضاف من هنا أو لما إدجو يطلب منك في الشات (مش في المعالج)</span></div><button class="btn sm dark">إضافة كارت</button></div>
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>باسفريز الخزنة</b><span>متظبط • مفيش استرجاع لو اتنسى</span></div><button class="btn sm dark">تغيير</button></div>
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>موافقة كل عملية شراء</b><span>بتظهرلك بالمبلغ الدقيق قبل الدفع</span></div><div class="sw"></div></div>
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>قفل الخزنة تلقائيًا</b><span>بعد 15 دقيقة من آخر استخدام</span></div><div class="sw"></div></div>
@@ -69,7 +69,7 @@
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>الإيميل والتقويم</b><span>محمد • Gmail + Calendar</span></div><button class="btn sm dark">إعادة ربط</button></div>
 <h3 style="margin-top:20px">عام</h3>
 <div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>التشغيل مع الجهاز</b><span>يبدأ تلقائيًا عند فتح الجهاز</span></div><div class="sw off"></div></div>
-<div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>تحديثات Edjo</b><span id="upd-msg">اضغط فحص</span></div><div style="display:flex;gap:8px"><button class="btn sm dark" id="upd-check">فحص</button><button class="btn sm" id="upd-go" style="display:none">حدّث دلوقتي</button></div></div>
+<div class="log" style="align-items:center;justify-content:space-between"><div class="m"><b>تحديثات إدجو</b><span id="upd-msg">اضغط فحص</span></div><div style="display:flex;gap:8px"><button class="btn sm dark" id="upd-check">فحص</button><button class="btn sm" id="upd-go" style="display:none">حدّث دلوقتي</button></div></div>
 </div></div>
 <p class="hint" style="margin-top:14px">ملاحظة: دي واجهة تصميم، والقيم اللي فيها أمثلة. التوصيل بالإعدادات الحقيقية لسه ما اتعملش.</p>
 </main></div>
@@ -81,7 +81,7 @@ async function chk(){
     const r=await (await fetch('/api/update/check')).json();
     if(!r.ok){$('upd-msg').textContent=r.error||'تعذّر الفحص';return}
     if(r.available){$('upd-msg').textContent='النسخة '+r.current+' • فيه نسخة جديدة '+r.latest;$('upd-go').style.display='';
-      $('upd-banner').style.display='block';$('upd-banner').textContent='فيه تحديث جديد لـ Edjo: '+r.latest+' (عندك '+r.current+'). بياناتك ومفاتيحك مش هتتمسح.'}
+      $('upd-banner').style.display='block';$('upd-banner').textContent='فيه تحديث جديد لـ إدجو: '+r.latest+' (عندك '+r.current+'). بياناتك ومفاتيحك مش هتتمسح.'}
     else{$('upd-msg').textContent='النسخة '+r.current+' • أحدث نسخة';$('upd-go').style.display='none';$('upd-banner').style.display='none'}
   }catch(e){$('upd-msg').textContent='الفحص شغال بس من صفحة الإعدادات المحلية (edjo setup)'}
 }
