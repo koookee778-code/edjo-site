@@ -227,11 +227,11 @@ const BASE='https://github.com/koookee778-code/edjo-releases/releases/latest/dow
 const cmds={nix:'curl -fsSL '+BASE+'/install.sh | bash',
             mac:'curl -fsSL '+BASE+'/install.sh | bash',
             win:'powershell -c "irm '+BASE+'/install.ps1 | iex"'};
-const APP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.11';
-const WINAPP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.10';
+const APP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13';
+const WINAPP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13';
 const perOs={
-  nix:{files:[{u:APP+'/Edjo-1.0.11-linux-x86_64.AppImage',l:'نزّل إدجو للينكس — ملف واحد، دبل كليك'},{u:APP+'/Edjo-1.0.11-linux-amd64.deb',l:'أو حزمة deb'}],note:'نزّل الملف، كليك يمين → Properties → Allow executing، وبعدين دبل كليك. مش محتاج Node ولا تيرمنال.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false},
-  win:{file:WINAPP+'/Edjo-1.0.10-windows-x64.exe',label:'نزّل إدجو لويندوز — ملف واحد، دبل كليك',note:'تطبيق سطح مكتب portable — مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:true},
+  nix:{files:[{u:APP+'/Edjo-1.0.13-linux-x86_64.AppImage',l:'نزّل إدجو للينكس — ملف واحد، دبل كليك'},{u:APP+'/Edjo-1.0.13-linux-amd64.deb',l:'أو حزمة deb'}],note:'نزّل الملف، كليك يمين → Properties → Allow executing، وبعدين دبل كليك. مش محتاج Node ولا تيرمنال.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false},
+  win:{file:WINAPP+'/Edjo-1.0.13-windows-x64.exe',label:'نزّل إدجو لويندوز — ملف واحد، دبل كليك',note:'تطبيق سطح مكتب portable — مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:true},
   mac:{files:[{u:BASE+'/Edjo-Setup-macos-arm64.command',l:'نزّل لماك — Apple Silicon'},{u:BASE+'/Edjo-Setup-macos-x64.command',l:'نزّل لماك — Intel'}],note:'ملف واحد، دوس عليه. محدش جرّبه على ماك حقيقي لسه.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false}
 };
 function setOs(os){
