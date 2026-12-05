@@ -52,7 +52,7 @@
 
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.7 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
+    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.10 · لينكس متجرّب · ويندوز مبني بس محدش جرّبه · ماك محدش جرّبه</span>
     <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
     <p class="lead">إدجو بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت. تحت في الصفحة مكتوب بالظبط إيه اللي اتجرّب فعليًا وإيه اللي لسه.</p>
     <div class="cta">
@@ -97,7 +97,7 @@
 <div class="wrap dl-wrap" id="download">
   <div class="dl">
     <h2>نزّل إدجو</h2>
-    <p class="sub">اختار نظامك، ونزّل ملف واحد بدوس عليه — أو استخدم الأمر بسطر واحد لو بتحب التيرمنال.</p>
+    <p class="sub">نزّل ملف واحد ودوس عليه دبل كليك — التطبيق نفسه بينزّل الباقي ويشغّل إدجو، من غير تيرمنال خالص. الأمر بسطر واحد تحت، للمتقدمين.</p>
     <div class="os-row">
       <div class="os on" data-os="nix"><span class="tick">✓</span>
         <div class="ic"><svg class="i"><use href="#i-linux"/></svg></div>
@@ -118,16 +118,16 @@
     <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
     <div class="macgate" id="macgate"><b>أول مرة على ماك:</b> كليك يمين على الملف → Open. الملف مش موقّع من Apple، فماك بيمنعه أول مرة. بعد كده عادي.</div>
     <div class="macnote" id="macnote"><b>نسخة ماك:</b> اتبنت واتنزلت فعلاً في صفحة التحميل، بس محدش جرّبها على جهاز ماك حقيقي لسه. يعني ممكن تشتغل تمام، وممكن تلاقي مشاكل. لو جرّبتها ووقفت في نص الطريق، ابعتلنا آخر رسالة ظهرت في الترمينال.</div>
-    <div class="exe-warn" id="exewarn"><b>بصراحة عن ملف الإكسيه:</b> <b>ما اتشغّلش على ويندوز ولا مرة</b>. اللي اتأكدنا منه إنه سليم وبيتفك (10,475 ملف جوّاه، وفيهم <bdi dir="ltr">node.exe</bdi>)، وإن بصمته في <bdi dir="ltr">SHA256SUMS</bdi>. جرّبناه على Wine وما اشتغلش، فالتجربة الحقيقية الوحيدة إنك تشغّله مرة على ويندوز. لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\إدجو</bdi> بتتغيّر، وأمر PowerShell اللي فوق بديل شغال ومتجرّب.</div>
+    <div class="exe-warn" id="exewarn"><b>بصراحة عن ملف ويندوز:</b> ده تطبيق سطح مكتب كامل (مش سكريبت)، بس <b>ما اتشغّلش على ويندوز ولا مرة</b> — اتبنى على لينكس ومفيش ويندوز في بيئة البناء. حجمه 376 ميجا. لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\Edjo</bdi> بتتغيّر، وأمر PowerShell تحت بديل شغال ومتجرّب.</div>
     <div class="dl-foot">
       <span class="small muted">تحميل وتثبيت في مرة واحدة</span>
       <button class="btn pri" id="dlbtn">تحميل <svg class="i"><use href="#i-download"/></svg></button>
     </div>
     <div class="how" id="how">
       <div class="steps3">
-        <div class="stp"><div class="n">1</div><b>انسخ الأمر</b><span>زرار "نسخ" فوق، أو انسخه بإيدك.</span></div>
-        <div class="stp"><div class="n">2</div><b>الصقه في الترمينال</b><span>Terminal على لينكس وماك · PowerShell على ويندوز.</span></div>
-        <div class="stp"><div class="n">3</div><b>سيب السكريبت يخلص</b><span>بينزّل الوكيل، يثبته، ويفتح صفحة الإعدادات لوحده.</span></div>
+        <div class="stp"><div class="n">1</div><b>نزّل الملف</b><span>اختار نظامك من فوق، ونزّل الملف المناسب.</span></div>
+        <div class="stp"><div class="n">2</div><b>دوس عليه دبل كليك</b><span>نافذة إدجو بتفتح لوحدها، ومش محتاج تيرمنال.</span></div>
+        <div class="stp"><div class="n">3</div><b>سيبه يخلّص</b><span>التطبيق بينزّل الحزمة، يتأكد منها، ويفتح شاشة الإعداد.</span></div>
       </div>
     </div>
   </div>
@@ -219,7 +219,7 @@
 
 <footer><div class="wrap foot-in">
   <div class="logo" style="font-size:16px"><span class="mark" style="width:30px;height:30px;font-size:14px">E</span> إدجو</div>
-  <span>إدجو · نسخة 1.0.7 · github.com/koookee778-code/edjo-releases</span>
+  <span>إدجو · نسخة 1.0.10 · github.com/koookee778-code/edjo-releases</span>
 </div></footer>
 </div>
 <script>
@@ -227,10 +227,11 @@ const BASE='https://github.com/koookee778-code/edjo-releases/releases/latest/dow
 const cmds={nix:'curl -fsSL '+BASE+'/install.sh | bash',
             mac:'curl -fsSL '+BASE+'/install.sh | bash',
             win:'powershell -c "irm '+BASE+'/install.ps1 | iex"'};
+const APP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.10';
 const perOs={
-  nix:{file:BASE+'/Edjo-Setup-linux.run',label:'نزّل إدجو للينكس — ملف واحد، دوس عليه',note:'فيه Node جوّاه، مش محتاج تثبيت حاجة.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:false},
-  win:{file:BASE+'/Edjo-Setup.exe',label:'نزّل إدجو لويندوز — ملف واحد، دوس عليه',note:'مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:true},
-  mac:{files:[{u:BASE+'/Edjo-Setup-macos-arm64.command',l:'نزّل لماك — Apple Silicon'},{u:BASE+'/Edjo-Setup-macos-x64.command',l:'نزّل لماك — Intel'}],note:'ملف واحد، دوس عليه. محدش جرّبه على ماك حقيقي لسه.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:false}
+  nix:{files:[{u:APP+'/Edjo-1.0.10-linux-x86_64.AppImage',l:'نزّل إدجو للينكس — ملف واحد، دبل كليك'},{u:APP+'/Edjo-1.0.10-linux-amd64.deb',l:'أو حزمة deb'}],note:'نزّل الملف، كليك يمين → Properties → Allow executing، وبعدين دبل كليك. مش محتاج Node ولا تيرمنال.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false},
+  win:{file:APP+'/Edjo-1.0.10-windows-x64.exe',label:'نزّل إدجو لويندوز — ملف واحد، دبل كليك',note:'تطبيق سطح مكتب portable — مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:true},
+  mac:{files:[{u:BASE+'/Edjo-Setup-macos-arm64.command',l:'نزّل لماك — Apple Silicon'},{u:BASE+'/Edjo-Setup-macos-x64.command',l:'نزّل لماك — Intel'}],note:'ملف واحد، دوس عليه. محدش جرّبه على ماك حقيقي لسه.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false}
 };
 function setOs(os){
   const c=perOs[os];
