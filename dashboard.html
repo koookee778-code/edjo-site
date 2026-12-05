@@ -395,12 +395,53 @@ async function relink() {
   loadPairing(); refresh();
 }
 
+
+// every activity line the user sees is a plain Arabic sentence - no raw JSON, no English keys
+function actWhere(e) {
+  const d = e.detail || {};
+  const src = String(d.source || '');
+  if (src === 'dashboard') return 'من لوحة التحكم';
+  if (src === 'whatsapp') return 'من واتساب';
+  if (src === 'telegram') return 'من تليجرام';
+  if (src === 'schedule') return 'من مهمة مجدولة';
+  if (d.channel === 'chat') return 'من المحادثة';
+  return '';
+}
+function actLabel(e) {
+  switch (String(e.kind || '')) {
+    case 'inbound': return 'رسالة داخلة';
+    case 'outbound': case 'reply': return 'رد خارج';
+    case 'ack': return 'استلام';
+    case 'tool': return 'أداة اشتغلت';
+    case 'error': return 'خطأ';
+    case 'start': return 'تشغيل';
+    case 'stop': return 'إيقاف';
+    case 'save': return 'حفظ الإعدادات';
+    case 'pair': return 'ربط القناة';
+    case 'schedule': return 'مهمة مجدولة';
+    default: return 'حدث';
+  }
+}
+function actText(e) {
+  const d = e.detail || {};
+  const parts = [];
+  const where = actWhere(e);
+  if (where) parts.push(where);
+  const n = Number(d.chars || 0);
+  if (n > 0) parts.push(n + ' حرف');
+  if (d.model) parts.push(String(d.model).replace('openai-compatible/', ''));
+  if (d.action) parts.push(String(d.action));
+  if (e.principal && e.principal !== 'owner') parts.push('من ' + e.principal);
+  if (!parts.length && typeof e.detail === 'string') parts.push(e.detail.slice(0, 120));
+  return parts.join(' · ');
+}
+
 async function loadActivity() {
   let entries = [];
   try { entries = (await (await fetch('/api/activity?n=12')).json()).entries || []; } catch {}
   $('act-count').textContent = entries.length + ' حدث';
   $('act-list').innerHTML = entries.length
-    ? entries.map(e => `<div class="log"><span class="t">${esc(when(e.at))}</span><div class="m"><b>${esc(e.kind || 'حدث')}</b><span>${esc(typeof e.detail === 'string' ? e.detail : JSON.stringify(e.detail || '').slice(0, 120))}</span></div></div>`).join('')
+    ? entries.map(e => `<div class="log"><span class="t">${esc(when(e.at))}</span><div class="m"><b>${esc(actLabel(e))}</b><span>${esc(actText(e))}</span></div></div>`).join('')
     : '<div class="empty">مفيش نشاط متسجل لسه. السجل بيتكتب لما الوكيل ينفّذ حاجة.</div>';
 }
 
@@ -413,12 +454,23 @@ async function loadLogs() {
   } catch { $('log-body').textContent = 'مش قادر أقرأ السجل.'; }
 }
 
+// service actions get an Arabic sentence, never the raw shell output
+function svcDone(action) {
+  switch (action) {
+    case 'start': return 'الوكيل اشتغل';
+    case 'stop': return 'الوكيل اتوقف';
+    case 'restart': return 'الوكيل اتعاد تشغيله';
+    case 'status': return 'الوكيل شغال';
+    default: return 'تم';
+  }
+}
+
 async function service(action) {
   const m = $('svc-msg');
   m.textContent = 'بننفّذ…';
   try {
     const r = await (await fetch('/api/service', { method: 'POST', body: JSON.stringify({ action }) })).json();
-    m.innerHTML = (r.ok ? 'تم: ' : 'فشل: ') + esc(r.output || action).replace(/([\w./-]{6,}\/[\w./-]+|http:\/\/[^\s]+)/g, '<bdi dir="ltr">$1</bdi>');
+    m.textContent = r.ok ? svcDone(action) : 'فشل — شوف تبويب السجلات عشان تشوف السبب';
   } catch { m.textContent = 'مش قادر أوصل للخدمة.'; }
   setTimeout(refresh, 600);
 }
@@ -430,7 +482,7 @@ async function toggleAuto() {
   st.textContent = 'بننفّذ…';
   try {
     const r = await (await fetch('/api/service', { method: 'POST', body: JSON.stringify({ action }) })).json();
-    st.textContent = r.ok ? (r.output || 'تم') : ('فشل: ' + (r.output || ''));
+    st.textContent = r.ok ? (action === 'autostart-on' ? 'مفعّل' : 'مقفول') : 'مش قادر أغيّر الإعداد ده';
   } catch { st.textContent = 'مش قادر أوصل للخدمة.'; }
   setTimeout(() => { delete st.dataset.busy; refresh(); }, 1200);
 }
