@@ -52,7 +52,7 @@
 
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.13 · لينكس متجرّب · ويندوز مبني بس محدش جرّبه · ماك محدش جرّبه</span>
+    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.13 · لينكس متجرّب · ويندوز مبني بس محدش جرّبه</span>
     <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
     <p class="lead">إدجو بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت. تحت في الصفحة مكتوب بالظبط إيه اللي اتجرّب فعليًا وإيه اللي لسه.</p>
     <div class="cta">
@@ -96,34 +96,28 @@
 
 <div class="wrap dl-wrap" id="download">
   <div class="dl">
-    <h2>نزّل إدجو</h2>
-    <p class="sub">نزّل ملف واحد ودوس عليه دبل كليك — التطبيق نفسه بينزّل الباقي ويشغّل إدجو، من غير تيرمنال خالص. الأمر بسطر واحد تحت، للمتقدمين.</p>
-    <div class="os-row">
-      <div class="os on" data-os="nix"><span class="tick">✓</span>
-        <div class="ic"><svg class="i"><use href="#i-linux"/></svg></div>
-        <b>لينكس</b><span dir="ltr" style="display:block">Ubuntu · Debian · Fedora</span></div>
-      <div class="os" data-os="win"><span class="tick">✓</span>
-        <div class="ic"><svg class="i"><use href="#i-windows"/></svg></div>
-        <b>ويندوز</b><span dir="ltr" style="display:block">Windows 10 / 11 · 64-bit</span></div>
-      <div class="os" data-os="mac"><span class="tick">✓</span><span class="osbadge">غير مختبر - محدش جرّبه</span>
-        <div class="ic"><svg class="i"><use href="#i-mac"/></svg></div>
-        <b>ماك</b><span dir="ltr" style="display:block">macOS 13+ · Apple Silicon / Intel</span></div>
+    <h2>التنزيل بالأوامر</h2>
+    <p class="sub">لو مرتاح للتيرمنال: أمر واحد بينزّل إدجو ويشغّله على طول. انسخ الأمر اللي يخص نظامك والصقه في التيرمنال.</p>
+    <div class="termlabel">لينكس — الصق الأمر ده في التيرمنال</div>
+    <div class="term"><button class="cp" data-target="cmd-linux">نسخ</button><span class="cm" id="cmd-linux">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
+    <div class="termlabel">ويندوز — PowerShell</div>
+    <div class="term"><button class="cp" data-target="cmd-win">نسخ</button><span class="cm" id="cmd-win">powershell -c "irm https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.ps1 | iex"</span></div>
+    <div class="dlprinote" style="margin-top:14px">الأمر بيتأكد من Node.js، بينزّل الحزمة، بيتأكد من الـchecksum، وبعدها بيسألك على مفاتيحك.</div>
+  </div>
+</div>
+
+<div class="wrap dl-wrap" id="desktop">
+  <div class="dl">
+    <h2>تطبيق سطح المكتب</h2>
+    <p class="sub">مش عايز تيرمنال خالص؟ نزّل ملف واحد، دوس عليه دبل كليك، والتطبيق نفسه بينزّل الحزمة ويفتح شاشة الإعداد. لينكس وويندوز بس.</p>
+    <div class="dlpri show">
+      <a class="btn pri big-dl" href="https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13/Edjo-1.0.13-linux-x86_64.AppImage" rel="noopener"><svg class="i"><use href="#i-download"/></svg> نزّل إدجو للينكس — ملف AppImage</a>
+      <a class="btn pri big-dl" href="https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13/Edjo-1.0.13-linux-amd64.deb" rel="noopener"><svg class="i"><use href="#i-download"/></svg> أو حزمة deb للينكس</a>
+      <a class="btn pri big-dl" href="https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13/Edjo-1.0.13-windows-x64.exe" rel="noopener"><svg class="i"><use href="#i-download"/></svg> نزّل إدجو لويندوز — exe</a>
     </div>
-    <div class="dlpri" id="dlpri">
-      <a class="btn pri big-dl" id="dlfile" href="#" rel="noopener"><svg class="i"><use href="#i-download"/></svg><span id="dlfilelabel">نزّل</span></a>
-      <a class="btn pri big-dl" id="dlfile2" href="#" rel="noopener" style="display:none"><svg class="i"><use href="#i-download"/></svg><span id="dlfilelabel2">نزّل</span></a>
-      <span class="dlpri-note" id="dlprinote"></span>
-    </div>
-    <div class="termlabel" id="termlabel">الأمر اللي هتنسخه في التيرمنال</div>
-    <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
-    <div class="macgate" id="macgate"><b>أول مرة على ماك:</b> كليك يمين على الملف → Open. الملف مش موقّع من Apple، فماك بيمنعه أول مرة. بعد كده عادي.</div>
-    <div class="macnote" id="macnote"><b>نسخة ماك:</b> اتبنت واتنزلت فعلاً في صفحة التحميل، بس محدش جرّبها على جهاز ماك حقيقي لسه. يعني ممكن تشتغل تمام، وممكن تلاقي مشاكل. لو جرّبتها ووقفت في نص الطريق، ابعتلنا آخر رسالة ظهرت في الترمينال.</div>
-    <div class="exe-warn" id="exewarn"><b>بصراحة عن ملف ويندوز:</b> ده تطبيق سطح مكتب كامل (مش سكريبت)، بس <b>ما اتشغّلش على ويندوز ولا مرة</b> — اتبنى على لينكس ومفيش ويندوز في بيئة البناء. حجمه 376 ميجا، ولسه على نسخة الوكيل 1.0.10 (مش 1.0.11). لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\Edjo</bdi> بتتغيّر، وأمر PowerShell تحت بديل شغال ومتجرّب.</div>
-    <div class="dl-foot">
-      <span class="small muted">تحميل وتثبيت في مرة واحدة</span>
-      <button class="btn pri" id="dlbtn">تحميل <svg class="i"><use href="#i-download"/></svg></button>
-    </div>
-    <div class="how" id="how">
+    <div class="dlprinote" style="margin-top:12px">لينكس: بعد التنزيل كليك يمين على الملف → Properties → Allow executing، وبعدين دبل كليك. التطبيق بينزّل الباقي لوحده — مش محتاج Node ولا تيرمنال.</div>
+    <div class="exe-warn show"><b>بصراحة عن ملف ويندوز:</b> ده تطبيق سطح مكتب كامل (مش سكريبت) على نسخة الوكيل 1.0.13، حجمه 376 ميجا، ومتشيّك عليه بالهاش بعد التنزيل. بس <b>ما اتشغّلش على ويندوز ولا مرة</b> — اتبنى على لينكس ومفيش ويندوز في بيئة البناء. لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\Edjo</bdi> بتتغيّر، وأمر PowerShell اللي فوق بديل شغال ومتجرّب على لينكس.</div>
+    <div class="how on" id="how">
       <div class="steps3">
         <div class="stp"><div class="n">1</div><b>نزّل الملف</b><span>اختار نظامك من فوق، ونزّل الملف المناسب.</span></div>
         <div class="stp"><div class="n">2</div><b>دوس عليه دبل كليك</b><span>نافذة إدجو بتفتح لوحدها، ومش محتاج تيرمنال.</span></div>
@@ -223,44 +217,9 @@
 </div></footer>
 </div>
 <script>
-const BASE='https://github.com/koookee778-code/edjo-releases/releases/latest/download';
-const cmds={nix:'curl -fsSL '+BASE+'/install.sh | bash',
-            mac:'curl -fsSL '+BASE+'/install.sh | bash',
-            win:'powershell -c "irm '+BASE+'/install.ps1 | iex"'};
-const APP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13';
-const WINAPP='https://github.com/koookee778-code/edjo-releases/releases/download/v1.0.13';
-const perOs={
-  nix:{files:[{u:APP+'/Edjo-1.0.13-linux-x86_64.AppImage',l:'نزّل إدجو للينكس — ملف واحد، دبل كليك'},{u:APP+'/Edjo-1.0.13-linux-amd64.deb',l:'أو حزمة deb'}],note:'نزّل الملف، كليك يمين → Properties → Allow executing، وبعدين دبل كليك. مش محتاج Node ولا تيرمنال.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false},
-  win:{file:WINAPP+'/Edjo-1.0.13-windows-x64.exe',label:'نزّل إدجو لويندوز — ملف واحد، دبل كليك',note:'تطبيق سطح مكتب portable — مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:true},
-  mac:{files:[{u:BASE+'/Edjo-Setup-macos-arm64.command',l:'نزّل لماك — Apple Silicon'},{u:BASE+'/Edjo-Setup-macos-x64.command',l:'نزّل لماك — Intel'}],note:'ملف واحد، دوس عليه. محدش جرّبه على ماك حقيقي لسه.',termlabel:'للمتقدمين: الأمر بسطر واحد',warn:false}
-};
-function setOs(os){
-  const c=perOs[os];
-  const pri=document.getElementById('dlpri');
-  const f=document.getElementById('dlfile'), f2=document.getElementById('dlfile2');
-  const files=c.files||(c.file?[{u:c.file,l:c.label}]:[]);
-  if(files.length){
-    f.href=files[0].u;document.getElementById('dlfilelabel').textContent=files[0].l;
-    if(files[1]){f2.href=files[1].u;document.getElementById('dlfilelabel2').textContent=files[1].l;f2.style.display='inline-flex';}
-    else{f2.style.display='none';}
-    document.getElementById('dlprinote').textContent=c.note;pri.classList.add('show');
-  }
-  else{pri.classList.remove('show');}
-  document.getElementById('termlabel').textContent=c.termlabel;
-  document.getElementById('exewarn').classList.toggle('show',c.warn);
-  document.getElementById('cmdtext').textContent=cmds[os];
-  document.getElementById('macnote').classList.toggle('show',os==='mac');
-  document.getElementById('macgate').classList.toggle('show',os==='mac');
-}
-document.querySelectorAll('.os').forEach(el=>el.onclick=()=>{
-  document.querySelectorAll('.os').forEach(o=>o.classList.remove('on'));
-  el.classList.add('on');
-  setOs(el.dataset.os);
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{
+  const el=document.getElementById(b.dataset.target||'');
+  if(el&&navigator.clipboard){navigator.clipboard.writeText(el.textContent);b.textContent='اتنسخ';setTimeout(()=>b.textContent='نسخ',1500);}
 });
-setOs('nix');
-document.getElementById('dlbtn').onclick=()=>document.getElementById('how').classList.add('on');
-document.querySelector('.cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cmdtext').textContent)};
-const execp=document.getElementById('execp');
-if(execp)execp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('execmd').textContent)};
 </script>
 </body></html>
