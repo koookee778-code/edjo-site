@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إدجو — مساعدك الشخصي على واتساب</title>
-<meta name="description" content="Edjo مساعد شخصي على واتساب: يرد على رسايلك، يفرّغ الصوت، يفتح المتصفح، ويقضي المهمة. على جهازك.">
+<meta name="description" content="إدجو مساعد شخصي على واتساب: يرد على رسايلك، يفرّغ الصوت، يفتح المتصفح، ويقضي المهمة. على جهازك.">
 <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -45,14 +45,14 @@
 <div class="page">
 
 <header><div class="wrap nav">
-  <div class="logo"><span class="mark">E</span> إدجو</div>
+  <div class="logo"><span class="mark">إ</span> إدجو</div>
   <nav class="links"><a href="#ready">القدرات</a><a href="#download">التحميل</a><a href="#modes">الأوضاع</a><a href="#faq">أسئلة</a></nav>
   <a href="#download" class="btn pri sm">حمّل مجانًا</a>
 </div></header>
 
 <div class="hero"><div class="wrap hero-in">
   <div>
-    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.6 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
+    <span class="eyebrow"><span class="dot"></span> نسخة 1.0.7 · لينكس متجرّب · ويندوز جزئي · ماك جاهز بس محدش جرّبه</span>
     <h1 class="big">مساعدك الشخصي<br><em>على واتساب</em><br>وعلى جهازك.</h1>
     <p class="lead">إدجو بيرد على رسايلك بأسلوبك، يفرّغ الرسايل الصوتية، يفتح المتصفح ويقارن الأسعار، ويبعتلك سكرين شوت — كله من واتساب. ومفاتيحك وبياناتك على جهازك انت. تحت في الصفحة مكتوب بالظبط إيه اللي اتجرّب فعليًا وإيه اللي لسه.</p>
     <div class="cta">
@@ -71,7 +71,7 @@
     <div class="chipfloat cf2"><svg class="i"><use href="#i-globe"/></svg> قارن سعر · 3 مواقع</div>
     <div class="chipfloat cf3"><svg class="i"><use href="#i-spark"/></svg> ذاكرة 12 شخص</div>
     <div class="phone"><div class="screen">
-      <div class="sc-top"><div class="av">E</div><div><b>إدجو</b><span>متصل</span></div></div>
+      <div class="sc-top"><div class="av">إ</div><div><b>إدجو</b><span>متصل</span></div></div>
       <div class="chat">
         <div class="bub me">فكّرني أدفع فاتورة الكهربا بكرة 9 الصبح<span class="t">10:12</span></div>
         <div class="bub">تمام يا محمد، هفكرك بكرة 9 الصبح بالظبط.<span class="t">10:12</span></div>
@@ -116,6 +116,7 @@
     </div>
     <div class="termlabel" id="termlabel">الأمر اللي هتنسخه في التيرمنال</div>
     <div class="term"><button class="cp">نسخ</button><span class="cm" id="cmdtext">curl -fsSL https://github.com/koookee778-code/edjo-releases/releases/latest/download/install.sh | bash</span></div>
+    <div class="macgate" id="macgate"><b>أول مرة على ماك:</b> كليك يمين على الملف → Open. الملف مش موقّع من Apple، فماك بيمنعه أول مرة. بعد كده عادي.</div>
     <div class="macnote" id="macnote"><b>نسخة ماك:</b> اتبنت واتنزلت فعلاً في صفحة التحميل، بس محدش جرّبها على جهاز ماك حقيقي لسه. يعني ممكن تشتغل تمام، وممكن تلاقي مشاكل. لو جرّبتها ووقفت في نص الطريق، ابعتلنا آخر رسالة ظهرت في الترمينال.</div>
     <div class="exe-warn" id="exewarn"><b>بصراحة عن ملف الإكسيه:</b> <b>ما اتشغّلش على ويندوز ولا مرة</b>. اللي اتأكدنا منه إنه سليم وبيتفك (10,475 ملف جوّاه، وفيهم <bdi dir="ltr">node.exe</bdi>)، وإن بصمته في <bdi dir="ltr">SHA256SUMS</bdi>. جرّبناه على Wine وما اشتغلش، فالتجربة الحقيقية الوحيدة إنك تشغّله مرة على ويندوز. لو حصلت مشكلة، مفيش حاجة برّه <bdi dir="ltr">%LOCALAPPDATA%\إدجو</bdi> بتتغيّر، وأمر PowerShell اللي فوق بديل شغال ومتجرّب.</div>
     <div class="dl-foot">
@@ -218,7 +219,7 @@
 
 <footer><div class="wrap foot-in">
   <div class="logo" style="font-size:16px"><span class="mark" style="width:30px;height:30px;font-size:14px">E</span> إدجو</div>
-  <span>إدجو · نسخة 1.0.6 · github.com/koookee778-code/edjo-releases</span>
+  <span>إدجو · نسخة 1.0.7 · github.com/koookee778-code/edjo-releases</span>
 </div></footer>
 </div>
 <script>
@@ -247,6 +248,7 @@ function setOs(os){
   document.getElementById('exewarn').classList.toggle('show',c.warn);
   document.getElementById('cmdtext').textContent=cmds[os];
   document.getElementById('macnote').classList.toggle('show',os==='mac');
+  document.getElementById('macgate').classList.toggle('show',os==='mac');
 }
 document.querySelectorAll('.os').forEach(el=>el.onclick=()=>{
   document.querySelectorAll('.os').forEach(o=>o.classList.remove('on'));
