@@ -1,7 +1,42 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edjo — شاشة الوكيل</title><link rel="stylesheet" href="dashboard.css"></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edjo — لوحة التحكم</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+.view[hidden]{display:none}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.pill{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f1f2fa;color:#4a5169;white-space:nowrap}
+.pill.ok{background:#e9f9f0;color:#0b7a49}
+.pill.off{background:#fdecef;color:#a01f34}
+.pill.brand{background:#eef0ff;color:#4b4bd6}
+.tiny{font-size:11.5px}
+.muted{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:11px}
+.btn.dark{background:#1a1f36;color:#fff;border:none;cursor:pointer}
+.btn.line{background:#fff;border:1.5px solid var(--line);cursor:pointer;color:var(--ink)}
+.btn.brand{background:var(--brand);color:#fff;border:none;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+table.kv{width:100%;border-collapse:collapse;font-size:13px}
+table.kv td{padding:11px 4px;border-bottom:1px dashed var(--line)}
+table.kv td:first-child{color:var(--muted);width:42%}
+table.kv td bdi{font-family:'DejaVu Sans Mono',monospace;font-size:12px}
+pre.logs{background:#0d1020;color:#d5d9f0;border-radius:14px;padding:14px;font-size:11.5px;line-height:1.65;max-height:460px;overflow:auto;direction:ltr;text-align:left;white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px}
+.note{font-size:12px;background:#fff7e6;border:1px solid #f5d9a0;color:#8a5a00;border-radius:12px;padding:9px 12px;margin:12px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.svc .s{cursor:default}
+.st .row b{font-size:12.5px}
+.sw{width:34px;height:20px;border-radius:99px;background:#12b76a;position:relative;flex:0 0 auto;display:inline-block}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.sw.off{background:#d7dbe9}
+main{min-height:calc(100vh - 52px)}
+</style>
+</head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-5.2A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
@@ -35,58 +70,367 @@
 <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 4 7.6"/><path d="M12 3l7 3v6c0 4-3 7-7 8.6"/></symbol>
-</svg><div class="shell">
-<aside class="side">
-  <div class="logo"><span class="mark">E</span> Edjo</div>
-  <div class="nv on"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span> نظرة عامة</div>
-  <div class="nv"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span> المحادثات</div>
-  <div class="nv"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span> الخدمات</div>
-  <div class="nv"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span> المزودون</div>
-  <div class="nv"><span class="ic"><svg class="i"><use href="#i-sliders"/></svg></span> الإعدادات</div>
-  <div class="nv"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span> السجلات</div>
-  <div class="st">
-    <div class="row" style="gap:8px"><span class="dot" style="color:#12b76a"></span><b style="font-size:12.5px;font-family:'Noto Kufi Arabic'">شغال</b></div>
-    <p class="tiny muted" style="margin-top:6px">واتساب متصل • <bdi dir="ltr">+20 10 1234 5678</bdi></p>
-    <p class="tiny muted">مدة التشغيل: 3 أيام 4 ساعات</p>
-  </div>
-</aside>
-<main class="main">
-  <div class="top">
-    <div><h1>أهلاً محمد </h1><p>Edjo شغال ومستني رسايلك.</p></div>
-    <div class="row" style="gap:8px">
-      <span class="pill ok"><span class="dot"></span> متصل</span>
-      <span class="pill brand">Groq • llama-3.3-70b</span>
-      <button class="btn sm dark">إيقاف</button>
+</svg>
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><span class="mark">E</span> Edjo</div>
+    <div class="nv on" data-v="overview"><span class="ic"><svg class="i"><use href="#i-grid"/></svg></span> نظرة عامة</div>
+    <div class="nv" data-v="conv"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span> المحادثات</div>
+    <div class="nv" data-v="svc"><span class="ic"><svg class="i"><use href="#i-plug"/></svg></span> الخدمات</div>
+    <div class="nv" data-v="set"><span class="ic"><svg class="i"><use href="#i-sliders"/></svg></span> الإعدادات</div>
+    <div class="nv" data-v="logs"><span class="ic"><svg class="i"><use href="#i-list"/></svg></span> السجلات</div>
+    <div class="st" id="side-st">
+      <div class="row" style="gap:8px"><span class="dot" style="color:#9aa0b8"></span><b>بنقرأ الحالة…</b></div>
+      <p class="tiny muted" style="margin-top:6px" id="side-sub">لحظة</p>
     </div>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">رسايل النهاردة</div><div class="v">24</div><div class="sub">+6 عن امبارح</div></div>
-    <div class="kpi"><div class="lbl">مهام خلصت</div><div class="v">7</div><div class="sub">كلها بنجاح</div></div>
-    <div class="kpi"><div class="lbl">مجدولة</div><div class="v">3</div><div class="sub">أقربها 9:00 ص</div></div>
-    <div class="kpi"><div class="lbl">ذاكرة</div><div class="v">12</div><div class="sub">شخص متسجل</div></div>
-  </div>
-  <div class="grid2">
-    <div class="panel">
-      <h3>الخدمات <span class="pill ok" style="font-size:11px">4 مفعّلة</span></h3>
-      <div class="svc">
-        <div class="s"><div class="ic bg3"><svg class="i"><use href="#i-chat"/></svg></div><div><b>واتساب</b><span>متصل • 24 رسالة</span></div><div class="sw"></div></div>
-        <div class="s"><div class="ic bg2"><svg class="i"><use href="#i-globe"/></svg></div><div><b>المتصفح</b><span>Chrome • شغال</span></div><div class="sw"></div></div>
-        <div class="s"><div class="ic bg1"><svg class="i"><use href="#i-mail"/></svg></div><div><b>جوجل</b><span>Gmail + تقويم</span></div><div class="sw"></div></div>
-        <div class="s"><div class="ic bg5"><svg class="i"><use href="#i-spark"/></svg></div><div><b>الذاكرة</b><span>12 ملف</span></div><div class="sw"></div></div>
-        <div class="s"><div class="ic bg4"><svg class="i"><use href="#i-clock"/></svg></div><div><b>المهام</b><span>3 مجدولة</span></div><div class="sw"></div></div>
-        <div class="s"><div class="ic" style="background:#f1f2fa"><svg class="i"><use href="#i-send"/></svg></div><div><b>تليجرام</b><span>غير مربوط</span></div><div class="sw off"></div></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1 id="hi">Edjo</h1><p id="sub">بنقرأ حالة الوكيل…</p></div>
+      <div class="row" style="gap:8px">
+        <span class="pill" id="pill-state">…</span>
+        <span class="pill brand" id="pill-model">—</span>
+        <button class="btn sm dark" id="btn-power" disabled>…</button>
       </div>
-      <h3 style="margin-top:20px">أسلوب الرد</h3>
-      <div class="seg"><div class="on">عادي</div><div>مشغول</div><div>صامت</div></div>
-      <p class="hint" style="margin-top:8px">"مشغول" يرد على الناس بـ"محمد مشغول حاليًا" • "صامت" مابيردش خالص.</p>
     </div>
-    <div class="panel">
-      <h3>آخر نشاط</h3>
-      <div class="log"><span class="t">14:52</span><div class="m"><b>رد على رسالة</b><span>أحمد: "إمتى المقابلة؟" ← رد بموعد بكرة</span></div></div>
-      <div class="log"><span class="t">14:31</span><div class="m"><b>متصفح</b><span>قارن أسعار راوتر — 3 مواقع، سكرين شوت اتبعت</span></div></div>
-      <div class="log"><span class="t">13:07</span><div class="m"><b>صوت → نص</b><span>رسالة 2:14 دقيقة اتفكّت</span></div></div>
-      <div class="log"><span class="t">11:20</span><div class="m"><b>مهمة مجدولة</b><span>"فكّرني بالفاتورة" — اتبعتت</span></div></div>
-      <div class="log"><span class="t">09:00</span><div class="m"><b>ملخص الصبح</b><span>3 إيميلات مهمة + ميعادين</span></div></div>
+
+    <div class="view" id="v-overview">
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">المحادثات</div><div class="v" id="k-conv">—</div><div class="sub" id="k-conv-s">من الوكيل</div></div>
+        <div class="kpi"><div class="lbl">مهام مجدولة</div><div class="v" id="k-sch">—</div><div class="sub" id="k-sch-s">من جدول الوكيل</div></div>
+        <div class="kpi"><div class="lbl">ملفات الذاكرة</div><div class="v" id="k-mem">—</div><div class="sub" id="k-mem-s">على القرص</div></div>
+        <div class="kpi"><div class="lbl">مدة التشغيل</div><div class="v" id="k-up">—</div><div class="sub" id="k-up-s">من الوكيل</div></div>
+      </div>
+      <div class="panel" id="link-panel" style="margin-bottom:16px">
+        <h3><span>ربط <span id="link-ch">واتساب</span></span><span class="row" style="gap:8px"><span class="pill" id="link-state">—</span><button class="btn sm line" id="b-relink">كود جديد</button></span></h3>
+        <div class="row" style="gap:18px;align-items:center;flex-wrap:wrap">
+          <div id="link-qrbox" style="display:none;text-align:center">
+            <div id="link-qr" style="background:#fff;border-radius:14px;padding:10px;width:196px;height:196px;display:grid;place-items:center"></div>
+            <div class="tiny muted" style="margin-top:6px">صوّر الكود من واتساب ← الأجهزة المرتبطة</div>
+          </div>
+          <div id="link-codecol">
+            <div class="tiny muted" id="link-code-lbl">كود الربط الحالي</div>
+            <div id="link-code" style="font-family:'DejaVu Sans Mono',monospace;font-size:26px;font-weight:700;letter-spacing:2px;direction:ltr;text-align:left">—</div>
+          </div>
+          <div class="tiny muted" id="link-note" style="flex:1;min-width:240px">بنقرأ حالة الربط من الوكيل…</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="panel">
+          <h3>الخدمات <span class="pill" id="svc-count">—</span></h3>
+          <div class="svc" id="svc-list"></div>
+          <div class="acts">
+            <button class="btn sm line" id="go-svc">إدارة الخدمات</button>
+            <button class="btn sm line" onclick="location.href='wizard.html'">صفحة الإعداد</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>آخر نشاط <span class="pill" id="act-count">—</span></h3>
+          <div id="act-list"><div class="empty">بنقرأ سجل النشاط…</div></div>
+        </div>
+      </div>
     </div>
-  </div>
-</main></div></body></html>
+
+    <div class="view" id="v-conv" hidden>
+      <div class="panel">
+        <h3>المحادثات <span class="pill" id="conv-count">—</span></h3>
+        <div id="conv-body"><div class="empty">بنقرأ…</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-svc" hidden>
+      <div class="panel">
+        <h3>التحكم في الخدمة</h3>
+        <p class="tiny muted" id="svc-state">—</p>
+        <div class="acts">
+          <button class="btn sm brand" id="b-start">تشغيل</button>
+          <button class="btn sm line" id="b-restart">إعادة تشغيل</button>
+          <button class="btn sm dark" id="b-stop">إيقاف</button>
+        </div>
+        <p class="tiny" id="svc-msg" style="margin-top:10px"></p>
+        <h3 style="margin-top:22px">التشغيل التلقائي</h3>
+        <div class="row between" style="background:#f7f8ff;border:1px solid var(--line);border-radius:14px;padding:13px 15px">
+          <div><b style="font-size:13px">يشغّل نفسه لما الجهاز يفتح</b><p class="tiny muted" style="margin:2px 0 0" id="auto-state">بنقرأ…</p></div>
+          <button class="btn sm line" id="b-auto" style="display:inline-flex;align-items:center;gap:9px"><span id="b-auto-t">بنقرأ…</span><span class="sw off" id="b-auto-sw"></span></button>
+        </div>
+        <div class="note" id="svc-note" hidden></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-set" hidden>
+      <div class="panel">
+        <h3>الإعدادات المحفوظة</h3>
+        <table class="kv" id="set-table"></table>
+        <div class="acts"><button class="btn sm brand" onclick="location.href='wizard.html'">افتح صفحة الإعداد</button></div>
+        <p class="tiny muted" style="margin-top:10px">القيم دي مقروءة من ملف الإعداد على جهازك. المفاتيح نفسها مش بتتعرض هنا.</p>
+      </div>
+    </div>
+
+    <div class="view" id="v-logs" hidden>
+      <div class="panel">
+        <h3><span>سجلات الوكيل</span><span class="row" style="gap:8px"><span class="pill" id="log-count">—</span><button class="btn sm line" id="b-refresh-logs">حدّث</button></span></h3>
+        <pre class="logs" id="log-body">…</pre>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script src="channels.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let LIVE = null, TAB = 'overview', AUTO = null;
+
+const fmtUp = (s) => {
+  if (!s && s !== 0) return '—';
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  if (d) return d + ' يوم ' + h + ' ساعة';
+  if (h) return h + ' ساعة ' + m + ' دقيقة';
+  if (m) return m + ' دقيقة';
+  return s + ' ثانية';
+};
+const esc = (t) => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const when = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); };
+
+async function refresh() {
+  try { LIVE = await (await fetch('/api/live')).json(); } catch (e) { LIVE = null; }
+  render();
+}
+
+function render() {
+  const L = LIVE;
+  const st = L && L.status;
+  const running = !!(L && L.running);
+  const reach = !!(L && L.reachable);
+
+  // header
+  $('pill-state').className = 'pill ' + (running ? (reach ? 'ok' : 'off') : 'off');
+  $('pill-state').textContent = running ? (reach ? 'شغال' : 'شغال بس مش بيرد') : 'واقف';
+  $('pill-model').textContent = (L && L.config.model) ? L.config.model.replace('openai-compatible/', '') : 'مفيش موديل';
+  $('btn-power').disabled = false;
+  $('b-start').disabled = running;
+  $('b-restart').disabled = !running;
+  $('b-stop').disabled = !running;
+  $('btn-power').textContent = running ? 'إيقاف' : 'تشغيل';
+  $('hi').textContent = 'أهلاً' + (L && L.config.owner ? ' ' + L.config.owner : '');
+  $('sub').textContent = running
+    ? (reach ? 'الوكيل شغال على المنفذ ' + L.port : 'العملية شغالة بس مش بترد على المنفذ')
+    : 'الوكيل واقف. دوس تشغيل.';
+
+  // sidebar status
+  $('side-st').querySelector('.dot').style.color = running ? (reach ? '#12b76a' : '#f79009') : '#a01f34';
+  $('side-st').querySelector('b').textContent = running ? (reach ? 'شغال' : 'مش بيرد') : 'واقف';
+  $('side-sub').innerHTML = running
+    ? 'مدة التشغيل: ' + esc(fmtUp(st && st.uptimeSeconds)) + '<br>' + (L.config.phone ? 'رقم الواتساب: <bdi dir="ltr">+' + esc(L.config.phone) + '</bdi>' : 'مفيش رقم متسجل')
+    : 'الخدمة متوقفة';
+
+  // KPIs
+  $('k-conv').textContent = st ? st.conversations : '—';
+  $('k-conv-s').textContent = st ? 'من الوكيل' : 'الوكيل واقف';
+  $('k-sch').textContent = L ? (L.schedules ? L.schedules.length : 0) : '—';
+  $('k-sch-s').textContent = L && L.schedules && L.schedules.length ? (L.schedules[0].nextRunAt ? 'أقربها ' + when(L.schedules[0].nextRunAt) : 'مفعّلة') : 'مفيش مهام';
+  $('k-mem').textContent = L ? L.counts.memory : '—';
+  $('k-mem-s').textContent = L ? 'وملفات جلسات: ' + L.counts.sessions : '';
+  $('k-up').textContent = st ? fmtUp(st.uptimeSeconds) : '—';
+  $('k-up-s').textContent = st ? 'من الوكيل' : 'الوكيل واقف';
+
+  // autostart (real state read from the OS scheduler by the server)
+  const a = L ? L.auto : null;
+  AUTO = a === 'on';
+  $('b-auto-t').textContent = a === 'on' ? 'مفعّل' : a === 'off' ? 'مقفول' : 'مش معروف';
+  $('b-auto-sw').className = 'sw' + (a === 'on' ? '' : ' off');
+  if (!$('auto-state').dataset.busy) {
+    $('auto-state').textContent = a === 'on' ? 'بيشتغل لوحده مع بداية تشغيل الجهاز'
+      : a === 'off' ? 'مش بيشتغل لوحده — دوس تفعيل' : 'مش قادر أتأكد من إعدادات النظام';
+  }
+
+  // services
+  const svcs = [];
+  svcs.push({ i: 'i-plug', c: 'bg4', n: 'الوكيل', s: running ? (reach ? 'شغال على ' + L.port : 'مش بيرد') : 'واقف', on: running && reach });
+  if (L && L.config.channel) {
+    const ch = L.config.channel;
+    svcs.push({ i: 'i-chat', c: 'bg3', n: ch.type === 'whatsapp' ? 'واتساب' : 'تليجرام',
+      s: (ch.numberType === 'dedicated' ? 'رقم مخصص' : 'رقمك الشخصي') + ' • ' + (ch.method === 'pairing' ? 'كود ربط' : 'QR') + (L.config.phone ? ' • +' + L.config.phone : ''), on: true });
+  } else {
+    svcs.push({ i: 'i-chat', c: 'bg3', n: 'واتساب', s: 'مش متظبط', on: false });
+  }
+  if (st) {
+    svcs.push({ i: 'i-globe', c: 'bg2', n: 'المتصفح', s: st.computer && st.computer !== 'none' ? st.computer : 'مش متاح على الجهاز', on: !!(st.computer && st.computer !== 'none') });
+    svcs.push({ i: 'i-bolt', c: 'bg5', n: 'المدفوعات', s: st.payments ? (st.payments.connected ? 'مربوطة' : 'مش مربوطة') : 'مش متاحة', on: !!(st.payments && st.payments.connected) });
+  } else {
+    svcs.push({ i: 'i-globe', c: 'bg2', n: 'المتصفح', s: 'الوكيل واقف', on: false });
+  }
+  svcs.push({ i: 'i-clock', c: 'bg1', n: 'المهام', s: (L && L.schedules ? L.schedules.length : 0) + ' مجدولة', on: !!(L && L.schedules && L.schedules.length) });
+  const sub = (t) => esc(t).replace(/(\+\d[\d ]{4,})/g, '<bdi dir="ltr">$1</bdi>');
+  $('svc-list').innerHTML = svcs.map(s => `<div class="s"><div class="ic ${s.c}"><svg class="i"><use href="#${s.i}"/></svg></div><div><b>${esc(s.n)}</b><span>${sub(s.s)}</span></div><div class="sw ${s.on ? '' : 'off'}"></div></div>`).join('');
+  $('svc-count').textContent = svcs.filter(s => s.on).length + ' شغال';
+
+  // service tab state
+  $('svc-state').textContent = running ? 'شغال • PID ' + L.pid + ' • منفذ ' + L.port : 'واقف';
+  $('b-start').disabled = running;
+  $('b-stop').disabled = !running;
+
+  // settings table
+  const rows = [
+    ['اسم الوكيل', esc(L && L.config.name)],
+    ['صاحب الحساب', esc((L && L.config.owner) || '—')],
+    ['الموديل', L && L.config.model ? '<bdi dir="ltr">' + esc(L.config.model) + '</bdi>' : '—'],
+    ['القناة', L && L.config.channel ? (L.config.channel.type === 'whatsapp' ? 'واتساب' : 'تليجرام') : '—'],
+    ['نوع الرقم', L && L.config.channel ? (L.config.channel.numberType === 'dedicated' ? 'رقم مخصص للوكيل' : 'رقم شخصي') : '—'],
+    ['طريقة الربط', L && L.config.channel ? (L.config.channel.method === 'pairing' ? 'كود الربط برقم الهاتف' : 'كود QR') : '—'],
+    ['رقم الواتساب', L && L.config.phone ? '<bdi dir="ltr">+' + esc(L.config.phone) + '</bdi>' : '—'],
+    ['وضع التشغيل', L && L.config.runMode ? (L.config.runMode === 'isolated' ? 'معزول' : 'كامل') : '—'],
+    ['مجلد البيانات', '<bdi dir="ltr">data/.instinct</bdi>'],
+  ];
+  $('set-table').innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+
+  // conversations
+  $('conv-count').textContent = st ? st.conversations + ' محادثة' : 'الوكيل واقف';
+  $('conv-body').innerHTML = st
+    ? (st.conversations > 0
+      ? `<p class="tiny muted">الوكيل بيقول ${st.conversations} محادثة مفتوحة. قايمة الرسايل نفسها لسه مش متاحة من الوكيل — دي حاجة محتاجة نسخة جديدة من الوكيل.</p>`
+      : '<div class="empty">مفيش محادثات لسه. أول ما تكلم Edjo على واتساب هتظهر هنا.</div>')
+    : '<div class="empty">الوكيل واقف — شغّله عشان تشوف المحادثات.</div>';
+
+  // activity
+  loadActivity();
+  if (TAB === 'logs') loadLogs();
+}
+
+async function loadPairing() {
+  let p = null;
+  try { p = await (await fetch('/api/pairing')).json(); } catch {}
+  const st = $('link-state'), code = $('link-code'), note = $('link-note');
+  if (!p) { st.className = 'pill off'; st.textContent = 'مش قادر أقرأ'; return; }
+  const map = {
+    linked: ['ok', 'مربوط'], waiting: ['brand', 'مستني الكود'], gave_up: ['off', 'وقف — محتاج كود جديد'],
+    logged_out: ['off', 'الربط اتفصل'], needs_phone: ['off', 'محتاج رقم'], none: ['', 'لسه مبدأش'],
+    error: ['off', 'التوكن مش شغال'],
+  };
+  const ch = (window.EDJO_CHANNELS || []).find((c) => c.id === (p.channel || 'whatsapp'));
+  if (ch) {
+    $('link-ch').textContent = ch.name;
+    document.querySelector('#link-panel .ic')?.setAttribute('href', '#' + ch.icon);
+  }
+  if (p.channel === 'telegram') {
+    st.className = 'pill ' + (p.state === 'linked' ? 'ok' : p.state === 'waiting' ? 'brand' : 'off');
+    st.textContent = p.state === 'linked' ? 'البوت شغال' : p.state === 'waiting' ? 'مستني التشغيل' : p.state === 'error' ? 'مشكلة في التوكن' : 'مش متظبط';
+    code.textContent = p.handle ? '@' + p.handle : '—';
+    note.innerHTML = p.state === 'linked'
+      ? 'البوت متوصل بتليجرام. ابعتله رسالة وهيرد.'
+      : p.state === 'waiting'
+        ? 'البوت متسجل، بس لسه ما اتوصلش. شغّل الوكيل أو دوس "كود جديد" عشان يبدأ.'
+        : p.state === 'error' ? 'تليجرام رفض التوكن. راجع التوكن في صفحة الإعداد.'
+        : 'مفيش توكن بوت متسجل. اختار تليجرام في صفحة الإعداد وحط التوكن.';
+    if (p.last) note.innerHTML += '<div style="margin-top:6px;opacity:.65;font-size:11px;direction:ltr;text-align:left;font-family:DejaVu Sans Mono,monospace">' + esc(p.last.slice(0, 110)) + '</div>';
+    return;
+  }
+  const [cls, txt] = map[p.state] || ['', p.state];
+  st.className = 'pill ' + cls; st.textContent = txt;
+  renderQR(p.qr, p.qrAgeSec);
+  code.textContent = p.code ? p.code.replace(/(.{4})(.{4})/, '$1-$2') : (p.state === 'linked' ? 'مربوط' : '—');
+  const mins = p.codeAgeSec != null ? Math.floor(p.codeAgeSec / 60) : null;
+  note.innerHTML = p.state === 'linked'
+    ? 'الواتساب مربوط والكود مش محتاج.'
+    : p.state === 'waiting'
+      ? (p.qr
+          ? 'الكود ده بيتغيّر كل شوية. افتح واتساب على الموبايل ← الإعدادات ← الأجهزة المرتبطة ← ربط جهاز، وصوّر الكود. الصفحة بتحدّث نفسها لوحدها.'
+          : 'الكود بيتغيّر لوحده لما واتساب يلغيه. الصفحة بتتابع وتحدّث نفسها. الكود ده عمره ' + (p.codeAgeSec ?? 0) + ' ثانية.')
+      : p.state === 'gave_up' ? 'واتساب رفض 3 أكواد. دوس "كود جديد" وهنجيب كود جديد فورًا.'
+      : p.state === 'logged_out' ? 'الواتساب فصل الربط. دوس "كود جديد" وهنعيد الربط.'
+      : p.state === 'needs_phone' ? 'محتاج رقم الواتساب في صفحة الإعداد الأول.'
+      : esc(p.last || 'مفيش حالة ربط في السجل لسه.');
+  if (p.last && p.state === 'waiting') note.innerHTML += '<div style="margin-top:6px;opacity:.65;font-size:11px;direction:ltr;text-align:left;font-family:DejaVu Sans Mono,monospace">' + esc(p.last.slice(0, 110)) + '</div>';
+}
+
+function renderQR(payload, ageSec) {
+  const box = $('link-qrbox'), host = $('link-qr'), lbl = $('link-code-lbl');
+  const codeCol = $('link-codecol');
+  if (!payload || typeof qrcode !== 'function') { box.style.display = 'none'; if (codeCol) codeCol.style.display = ''; return; }
+  if (codeCol) codeCol.style.display = 'none';
+  let svg = '';
+  try {
+    const q = qrcode(0, 'M'); q.addData(payload); q.make();
+    svg = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  } catch (e) { svg = ''; }
+  if (!svg) { box.style.display = 'none'; return; }
+  host.innerHTML = svg;
+  const el = host.querySelector('svg');
+  if (el) { el.setAttribute('width', '176'); el.setAttribute('height', '176'); el.style.display = 'block'; }
+  box.style.display = 'block';
+  if (lbl) lbl.textContent = 'كود QR (عمره ' + (ageSec ?? 0) + ' ثانية)';
+}
+
+async function relink() {
+  const b = $('b-relink'); b.disabled = true;
+  $('link-note').textContent = 'بنعيد تشغيل الوكيل عشان كود جديد…';
+  try {
+    const r = await (await fetch('/api/pairing/refresh', { method: 'POST' })).json();
+    $('link-note').textContent = r.ok ? 'الكود اتجدد.' : 'فشل: ' + (r.output || '');
+  } catch { $('link-note').textContent = 'مش قادر أوصل للخدمة.'; }
+  b.disabled = false;
+  loadPairing(); refresh();
+}
+
+async function loadActivity() {
+  let entries = [];
+  try { entries = (await (await fetch('/api/activity?n=12')).json()).entries || []; } catch {}
+  $('act-count').textContent = entries.length + ' حدث';
+  $('act-list').innerHTML = entries.length
+    ? entries.map(e => `<div class="log"><span class="t">${esc(when(e.at))}</span><div class="m"><b>${esc(e.kind || 'حدث')}</b><span>${esc(typeof e.detail === 'string' ? e.detail : JSON.stringify(e.detail || '').slice(0, 120))}</span></div></div>`).join('')
+    : '<div class="empty">مفيش نشاط متسجل لسه. السجل بيتكتب لما الوكيل ينفّذ حاجة.</div>';
+}
+
+async function loadLogs() {
+  try {
+    const r = await (await fetch('/api/logs?n=200')).json();
+    $('log-count').textContent = r.total + ' سطر';
+    $('log-body').textContent = (r.lines || []).join(String.fromCharCode(10)) || 'السجل فاضي.';
+    $('log-body').scrollTop = $('log-body').scrollHeight;
+  } catch { $('log-body').textContent = 'مش قادر أقرأ السجل.'; }
+}
+
+async function service(action) {
+  const m = $('svc-msg');
+  m.textContent = 'بننفّذ…';
+  try {
+    const r = await (await fetch('/api/service', { method: 'POST', body: JSON.stringify({ action }) })).json();
+    m.innerHTML = (r.ok ? 'تم: ' : 'فشل: ') + esc(r.output || action).replace(/([\w./-]{6,}\/[\w./-]+|http:\/\/[^\s]+)/g, '<bdi dir="ltr">$1</bdi>');
+  } catch { m.textContent = 'مش قادر أوصل للخدمة.'; }
+  setTimeout(refresh, 600);
+}
+
+async function toggleAuto() {
+  const action = AUTO ? 'autostart-off' : 'autostart-on';
+  const st = $('auto-state');
+  st.dataset.busy = '1';
+  st.textContent = 'بننفّذ…';
+  try {
+    const r = await (await fetch('/api/service', { method: 'POST', body: JSON.stringify({ action }) })).json();
+    st.textContent = r.ok ? (r.output || 'تم') : ('فشل: ' + (r.output || ''));
+  } catch { st.textContent = 'مش قادر أوصل للخدمة.'; }
+  setTimeout(() => { delete st.dataset.busy; refresh(); }, 1200);
+}
+
+// tabs
+document.querySelectorAll('.nv').forEach(n => n.onclick = () => {
+  document.querySelectorAll('.nv').forEach(x => x.classList.remove('on'));
+  n.classList.add('on');
+  TAB = n.dataset.v;
+  document.querySelectorAll('.view').forEach(v => v.hidden = (v.id !== 'v-' + TAB));
+  if (TAB === 'logs') loadLogs();
+  refresh();
+});
+$('go-svc').onclick = () => document.querySelector('[data-v=svc]').click();
+$('btn-power').onclick = () => service(LIVE && LIVE.running ? 'stop' : 'start');
+$('b-start').onclick = () => service('start');
+$('b-stop').onclick = () => service('stop');
+$('b-restart').onclick = () => service('restart');
+$('b-auto').onclick = toggleAuto;
+$('b-refresh-logs').onclick = loadLogs;
+$('b-relink').onclick = relink;
+
+refresh();
+loadPairing();
+setInterval(() => { if (!document.hidden) { refresh(); loadPairing(); } }, 4000);
+</script>
+</body></html>
