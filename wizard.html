@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edjo — إعداد الوكيل</title>
+<title>إدجو — إعداد الوكيل</title>
 <link rel="stylesheet" href="wizard.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
 </svg>
 <div class="app">
   <div class="wtop">
-    <div class="logo"><span class="mark">E</span> Edjo</div>
+    <div class="logo"><span class="mark">إ</span> إدجو</div>
     <span class="cnt" id="cnt">خطوة 1 من 9</span>
   </div>
   <div class="bar"><i id="prog" style="width:11%"></i></div>
@@ -53,7 +53,7 @@
     <div class="card w">
       <div class="hero3d"><div class="rl"></div><div class="orb2"></div></div>
       <div style="text-align:center">
-        <h2 style="font-size:23px">أهلاً بيك في Edjo </h2>
+        <h2 style="font-size:23px">أهلاً بيك في إدجو </h2>
         <p class="muted" style="font-size:13.5px;margin-top:8px">التثبيت خلص. باقي 8 خطوات صغيرة (حوالي 5 دقايق) ويبقى الوكيل شغال على جهازك.</p>
       </div>
       <div class="fo" style="margin-top:18px">
@@ -70,7 +70,7 @@
   <section class="step" id="s2">
     <div class="card w">
       <div class="hd"><div class="ic" style="background:#e8f8f0"><svg class="i"><use href="#i-link"/></svg></div>
-        <div><h2>هتكلم Edjo منين؟</h2><p>اختار القناة اللي هتشغّل عليها الوكيل.</p></div></div>
+        <div><h2>هتكلم إدجو منين؟</h2><p>اختار القناة اللي هتشغّل عليها الوكيل.</p></div></div>
 
       <div id="ch-list"></div>
 
@@ -90,7 +90,7 @@
   <!-- 3 : number -->
   <section class="step" id="s3">
     <div class="card w">
-      <div class="hd"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><div><h2>هتشغّل Edjo على أنهي رقم؟</h2><p>اختار واحد من الاتنين.</p></div></div>
+      <div class="hd"><div class="ic"><svg class="i"><use href="#i-phone"/></svg></div><div><h2>هتشغّل إدجو على أنهي رقم؟</h2><p>اختار واحد من الاتنين.</p></div></div>
 
       <div class="opt" data-num="dedicated" onclick="pickNum(this)">
         <div class="rad"></div>
@@ -105,7 +105,7 @@
       <div class="opt" data-num="personal" onclick="pickNum(this)">
         <div class="rad"></div>
         <div><b>رقمك الشخصي <span class="tag g">الأسهل</span></b>
-          <p>Edjo يتربط برقمك الشخصي، وبتراسل نفسك وهو يرد. مفيش حد تاني بيوصل له.</p>
+          <p>إدجو يتربط برقمك الشخصي، وبتراسل نفسك وهو يرد. مفيش حد تاني بيوصل له.</p>
           <div class="det"><span><svg class="i"><use href="#i-check"/></svg> كل حاجة بينك وبينه</span>
           <span><svg class="i"><use href="#i-check"/></svg> مابيردش على أي رقم تاني</span>
           <span><svg class="i"><use href="#i-check"/></svg> مش محتاج شريحة زيادة</span></div>
@@ -176,7 +176,7 @@
       <div class="opt on" data-run="isolated" onclick="pick(this);SETUP.runMode='isolated'">
         <div class="rad"></div>
         <div><b>معزول (صندوق مقفول) <span class="tag g">الأكثر أمانًا</span></b>
-          <p>الوكيل بيشتغل جوه مساحة خاصة بيه. بيقرأ ويكتب في مجلد Edjo بس، والمتصفح في جلسة منفصلة.</p>
+          <p>الوكيل بيشتغل جوه مساحة خاصة بيه. بيقرأ ويكتب في مجلد إدجو بس، والمتصفح في جلسة منفصلة.</p>
           <div class="det"><span><svg class="i"><use href="#i-check"/></svg> مفيش وصول لملفاتك الشخصية</span>
           <span><svg class="i"><use href="#i-check"/></svg> مفيش أوامر على النظام</span>
           <span><svg class="i"><use href="#i-check"/></svg> كل قدرات واتساب والمتصفح والذاكرة شغالة عادي</span></div>
@@ -251,24 +251,24 @@
   <!-- 5 : primary model -->
   <section class="step" id="s7">
     <div class="card w" style="max-width:640px">
-      <div class="hd"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><h2>الموديل الأساسي</h2><p>اختار الموديل اللي Edjo يشتغل بيه. الكروت دي للمزودين اللي ضفت لهم مفتاح.</p></div></div>
+      <div class="hd"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><h2>الموديل الأساسي</h2><p>اختار الموديل اللي إدجو يشتغل بيه. الكروت دي للمزودين اللي ضفت لهم مفتاح.</p></div></div>
       <div class="note">القوايم بتتجاب فعليًا من المزوّد بمفتاحك. اختيارك بيتحفظ في إعدادات الوكيل لما تخلّص في آخر خطوة.</div>
       <div id="mcards" class="mcards"></div>
       <div id="mpanel" class="mpanel" hidden></div>
       <div class="rnd" id="rnd">
-        <div class="row between"><div><b style="font-family:'Noto Kufi Arabic';font-size:13px">اختيار عشوائي</b><p class="hint" style="margin:2px 0 0">علّم كذا موديل في القوايم، وEdjo يختار واحد منهم عشوائيًا.</p></div><div class="sw off" id="rndsw" onclick="toggleRandom()"></div></div>
+        <div class="row between"><div><b style="font-family:'Noto Kufi Arabic';font-size:13px">اختيار عشوائي</b><p class="hint" style="margin:2px 0 0">علّم كذا موديل في القوايم، وإدجو يختار واحد منهم عشوائيًا.</p></div><div class="sw off" id="rndsw" onclick="toggleRandom()"></div></div>
         <p class="hint" id="rndinfo" style="margin:8px 0 0"></p>
       </div>
       <div class="sel" id="sel">لسه ما اخترتش موديل.</div>
-      <div id="fbbox" class="rnd" hidden><b style="font-family:'Noto Kufi Arabic';font-size:13px">موديل احتياطي (اختياري)</b><p class="hint" style="margin:2px 0 8px">لو الأساسي فشل، Edjo يجرّب ده. لازم يكون من نفس المزوّد.</p><select id="fbsel" onchange="STATE.fb=this.value" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;direction:ltr"></select></div>
+      <div id="fbbox" class="rnd" hidden><b style="font-family:'Noto Kufi Arabic';font-size:13px">موديل احتياطي (اختياري)</b><p class="hint" style="margin:2px 0 8px">لو الأساسي فشل، إدجو يجرّب ده. لازم يكون من نفس المزوّد.</p><select id="fbsel" onchange="STATE.fb=this.value" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;direction:ltr"></select></div>
       <div class="nav2"><button class="btn ghost" onclick="go(6)">رجوع</button><button class="btn" onclick="go(8)">التالي</button></div>
     </div>
   </section>
   <!-- 6 : google -->
   <section class="step" id="s8">
     <div class="card w">
-      <div class="hd"><div class="ic" style="background:#e7f7fd"><svg class="i"><use href="#i-mail"/></svg></div><div><h2>ربط جوجل (اختياري)</h2><p>عايز Edjo يقرأ إيميلك ويظبط تقويمك؟ محتاج مفتاح من Google Cloud.</p></div></div>
-      <div class="gstep"><div class="n">1</div><div><b>اعمل مشروع جديد</b><p>افتح Google Cloud واعمل مشروع اسمه Edjo.</p><span class="lnk" dir="ltr">console.cloud.google.com/projectcreate</span></div></div>
+      <div class="hd"><div class="ic" style="background:#e7f7fd"><svg class="i"><use href="#i-mail"/></svg></div><div><h2>ربط جوجل (اختياري)</h2><p>عايز إدجو يقرأ إيميلك ويظبط تقويمك؟ محتاج مفتاح من Google Cloud.</p></div></div>
+      <div class="gstep"><div class="n">1</div><div><b>اعمل مشروع جديد</b><p>افتح Google Cloud واعمل مشروع اسمه إدجو.</p><span class="lnk" dir="ltr">console.cloud.google.com/projectcreate</span></div></div>
       <div class="gstep"><div class="n">2</div><div><b>فعّل الخدمات</b><p>Gmail API + Google Calendar API + Drive API من مكتبة الـ APIs.</p></div></div>
       <div class="gstep"><div class="n">3</div><div><b>اعمل OAuth Client</b><p>نوعه Desktop، وانزل ملف JSON أو انسخ الـ ID والسر.</p></div></div>
       <div class="field"><label>Client ID</label><div class="inp"><input value="839201....apps.googleusercontent.com"></div></div>
@@ -282,13 +282,13 @@
 <section class="step" id="s9">
     <div class="card w">
       <div class="hero3d"><div class="rl"></div><div class="orb2" style="filter:hue-rotate(-18deg)"></div></div>
-      <div style="text-align:center"><h2 style="font-size:22px">Edjo جاهز </h2>
+      <div style="text-align:center"><h2 style="font-size:22px">إدجو جاهز </h2>
         <p class="muted" style="font-size:13px;margin-top:6px">كل حاجة اتظبطت. دوس تشغيل وابعتله أول رسالة.</p></div>
       <div class="fo" style="margin-top:18px" id="summary"></div>
       <div class="row between" style="margin-top:16px;background:#f7f8ff;border:1px solid var(--line);border-radius:14px;padding:13px 15px">
         <div><b style="font-family:'Noto Kufi Arabic';font-size:13px">يشغّل نفسه لما الجهاز يفتح</b><p class="hint" style="margin:2px 0 0">systemd أو cron أو launchd أو Task Scheduler حسب جهازك</p></div><div class="sw off" id="autosw" onclick="toggleAuto(this)"></div>
       </div>
-      <div class="nav2"><button class="btn" style="flex:1" id="go-btn" onclick="finishSetup()">احفظ وشغّل Edjo ▶</button></div>
+      <div class="nav2"><button class="btn" style="flex:1" id="go-btn" onclick="finishSetup()">احفظ وشغّل إدجو ▶</button></div>
       <p class="hint" id="fin-msg" style="text-align:center;margin-top:12px"></p><p class="hint" style="text-align:center;margin-top:12px">بيشتغل في الخلفية، تقدر تقفل الترمينال.<br>الأوامر: <bdi dir="ltr">edjo status • stop • restart • logs</bdi></p>
     </div>
   </section>
@@ -296,7 +296,7 @@
 <div id="load" class="loadwrap" hidden>
   <div class="loadcard">
     <div class="spin"></div>
-    <h3 id="load-t">بنجهّز Edjo…</h3>
+    <h3 id="load-t">بنجهّز إدجو…</h3>
     <div class="lsteps">
       <div class="lstep" id="ls1"><i></i><span>بنحفظ الإعدادات</span></div>
       <div class="lstep" id="ls2"><i></i><span>بنعيد تشغيل الوكيل</span></div>
@@ -482,7 +482,7 @@ async function finishSetup(){const m=document.getElementById('fin-msg'),n=STATE.
       if(!up)await new Promise(z=>setTimeout(z,1200));
     }
     loadStep(3,up?'done':'on');loadBar(up?100:92);
-    document.getElementById('load-t').textContent=up?'Edjo شغال':'اتحفظ، والتشغيل لسه بيبدأ…';
+    document.getElementById('load-t').textContent=up?'إدجو شغال':'اتحفظ، والتشغيل لسه بيبدأ…';
     setTimeout(()=>{location.href='dashboard.html'},up?900:1600);
   }catch(e){document.getElementById('load').hidden=true;m.textContent='شغّل سيرفر المعالج (wizard-server) عشان الحفظ يشتغل'}}
 renderCards();fillCC();
