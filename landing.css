@@ -188,3 +188,56 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted2);font-
 .exe-term{margin-top:0;flex:1 1 300px;font-size:11.5px}
 .exe-warn{font-size:12px!important;color:var(--gold)!important;background:rgba(246,199,106,.07);border:1px solid rgba(246,199,106,.26);border-radius:12px;padding:9px 12px}
 .exe-warn b{color:#ffdca8!important}
+
+/* ---- per-OS primary download ---- */
+.dlpri{display:none;margin-top:16px;gap:10px;align-items:center;flex-wrap:wrap}
+.dlpri.show{display:flex}
+.btn.big-dl{font-size:15px;padding:15px 26px;border-radius:16px;display:inline-flex;align-items:center;gap:9px}
+.dlpri-note{font-size:12.5px;color:var(--muted)}
+.termlabel{margin-top:18px;font-size:12.5px;color:var(--muted2);font-weight:600}
+.exe-warn{display:none}
+.exe-warn.show{display:block;margin-top:14px;font-size:12.5px;line-height:1.85;color:var(--gold);background:rgba(246,199,106,.07);border:1px solid rgba(246,199,106,.26);border-radius:12px;padding:10px 13px}
+.exe-warn b{color:#ffdca8}
+
+/* ---- phones first ---- */
+@media(max-width:900px){
+  .wrap{padding:0 16px}
+  .nav{height:auto;padding:12px 0;gap:10px}
+  .links{display:none}
+  h1.big{font-size:clamp(27px,8.4vw,40px);line-height:1.2}
+  .lead{font-size:14px;line-height:1.85}
+  .hero-in{grid-template-columns:1fr;gap:20px}
+  .stage{min-height:auto;order:-1}
+  .phone{width:min(300px,82vw);margin:0 auto}
+  .chipfloat,.glowball{display:none}
+  .cta{flex-direction:column;align-items:stretch;gap:10px}
+  .cta .btn{width:100%;justify-content:center}
+  .trust{gap:8px 14px;font-size:12px}
+  .os-row{grid-template-columns:1fr;gap:9px}
+  .os{padding:12px 14px;align-items:center}
+  .dl{padding:20px 15px;border-radius:24px}
+  .dl h2{font-size:clamp(20px,6vw,26px)}
+  .term{white-space:pre-wrap;word-break:break-word;font-size:11.5px;padding:44px 14px 14px}
+  .term .cp{top:8px;right:8px}
+  .dlpri.show{flex-direction:column;align-items:stretch}
+  .btn.big-dl{width:100%;justify-content:center;font-size:14px;padding:15px 14px;text-align:center}
+  .exe-row{flex-direction:column;align-items:stretch}
+  .dl-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .dl-foot .btn{width:100%;justify-content:center}
+  .steps3{grid-template-columns:1fr}
+  .grid3,.grid4{grid-template-columns:1fr!important}
+  .modes{grid-template-columns:1fr!important}
+  .faq{grid-template-columns:1fr}
+  .sec-head h2{font-size:clamp(19px,5.4vw,26px)}
+  .foot-in{flex-direction:column;text-align:center;gap:8px}
+  .marq-in span{font-size:12px}
+  .mocknote{font-size:11px}
+}
+@media(max-width:420px){
+  .wrap{padding:0 13px}
+  .phone{width:86vw}
+  .term{font-size:11px}
+}
+@media(hover:none){
+  .cap:hover{transform:none}
+}
