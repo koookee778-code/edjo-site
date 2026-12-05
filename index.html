@@ -111,6 +111,7 @@
     </div>
     <div class="dlpri" id="dlpri">
       <a class="btn pri big-dl" id="dlfile" href="#" rel="noopener"><svg class="i"><use href="#i-download"/></svg><span id="dlfilelabel">نزّل</span></a>
+      <a class="btn pri big-dl" id="dlfile2" href="#" rel="noopener" style="display:none"><svg class="i"><use href="#i-download"/></svg><span id="dlfilelabel2">نزّل</span></a>
       <span class="dlpri-note" id="dlprinote"></span>
     </div>
     <div class="termlabel" id="termlabel">الأمر اللي هتنسخه في التيرمنال</div>
@@ -228,12 +229,19 @@ const cmds={nix:'curl -fsSL '+BASE+'/install.sh | bash',
 const perOs={
   nix:{file:BASE+'/Edjo-Setup-linux.run',label:'نزّل إدجو للينكس — ملف واحد، دوس عليه',note:'فيه Node جوّاه، مش محتاج تثبيت حاجة.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:false},
   win:{file:BASE+'/Edjo-Setup.exe',label:'نزّل إدجو لويندوز — ملف واحد، دوس عليه',note:'مش محتاج تيرمنال ولا تثبيت Node.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:true},
-  mac:{file:null,label:'',note:'',termlabel:'الأمر اللي هتنسخه في التيرمنال',warn:false}
+  mac:{files:[{u:BASE+'/Edjo-Setup-macos-arm64.command',l:'نزّل لماك — Apple Silicon'},{u:BASE+'/Edjo-Setup-macos-x64.command',l:'نزّل لماك — Intel'}],note:'ملف واحد، دوس عليه. محدش جرّبه على ماك حقيقي لسه.',termlabel:'أو الأمر بسطر واحد، لو بتحب التيرمنال',warn:false}
 };
 function setOs(os){
   const c=perOs[os];
-  const pri=document.getElementById('dlpri'), f=document.getElementById('dlfile');
-  if(c.file){f.href=c.file;document.getElementById('dlfilelabel').textContent=c.label;document.getElementById('dlprinote').textContent=c.note;pri.classList.add('show');}
+  const pri=document.getElementById('dlpri');
+  const f=document.getElementById('dlfile'), f2=document.getElementById('dlfile2');
+  const files=c.files||(c.file?[{u:c.file,l:c.label}]:[]);
+  if(files.length){
+    f.href=files[0].u;document.getElementById('dlfilelabel').textContent=files[0].l;
+    if(files[1]){f2.href=files[1].u;document.getElementById('dlfilelabel2').textContent=files[1].l;f2.style.display='inline-flex';}
+    else{f2.style.display='none';}
+    document.getElementById('dlprinote').textContent=c.note;pri.classList.add('show');
+  }
   else{pri.classList.remove('show');}
   document.getElementById('termlabel').textContent=c.termlabel;
   document.getElementById('exewarn').classList.toggle('show',c.warn);
